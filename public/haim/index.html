@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/logo.jpg">
+<title>צמחי מרפא חיים · Living Herbs Laboratory</title>
+<meta name="claude:search" content="אב-טיפוס של אתר חנות בעברית למוצרי טיפוח צמחיים ממעבדת בוטיק. גולשים מסננים קטלוג, בוחרים נפח, מוסיפים לסל ושולחים הזמנה, וקוראים לכל מוצר דף מידע מקצועי ומילון רכיבים. עיצוב בוטני בירוק עמוק, לבן וזהב, בסגנון בית מרקחת צמחי.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, a herbalist who knows chemistry; few hues, fine detail, air.
+   IDEA: an apothecary pharmacopoeia, every product carries its own monograph.
+   PICTURE: the real bottle line-up standing on a deep green shelf with soft light.
+   COLOUR and TYPE: forest green field, mineral white, saffron gold accent; Frank Ruhl Libre + Heebo.
+   LAYOUT: green hero band, lab story, filterable catalog, monograph library, ingredient index, cart drawer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8f4,#0f1a15);--card:light-dark(#ffffff,#17251f);--ink:light-dark(#18251f,#e6ece6);--mute:light-dark(#5b6b62,#9fb0a6);
+--line:light-dark(#dfe5dc,#2a3a32);--green:#1d3b2f;--green2:light-dark(#2d5a46,#7fb89a);--gold:#d4a72c;--gold-ink:light-dark(#8a6a10,#e2c062);--tint:light-dark(#eef2ea,#1b2b24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:500;text-decoration:none;background:var(--green);color:#fff}
+.btn.gold{background:var(--gold);color:#1d2a10}.btn.ghost{background:transparent;border-color:currentColor}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--green) 96%,transparent);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(3vw,14px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
+.brand img{width:44px;height:44px;border-radius:50%;background:#f3efe4}
+.brand b{font-family:"Frank Ruhl Libre",serif;font-size:20px;display:block;line-height:1}.brand small{opacity:.75;font-size:13px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-size:15px;opacity:.9}.nav a:hover{background:#ffffff1a}
+.cartbtn{position:relative;background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;min-height:44px;padding:0 16px}
+.cartbtn i{font-style:normal;background:var(--gold);color:#1d2a10;border-radius:999px;padding:0 8px;margin-inline-start:6px;font-weight:700}
+@media(max-width:760px){.nav{display:none}}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 30% 0%,#2f5d48 0,var(--green) 55%,#132a20 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02}
+.hero h1 span{display:block;font-size:.42em;font-family:Heebo,sans-serif;font-weight:500;letter-spacing:.02em;color:var(--gold);margin-bottom:12px}
+.hero p{font-size:18px;max-width:34em;opacity:.92}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.hero .btn.ghost{color:#fff}
+.shelf{position:relative;padding-bottom:26px}
+.shelf img{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 22px #0008)}
+.shelf::after{content:"";position:absolute;inset:auto 2% 6px 2%;height:18px;border-radius:50%;background:radial-gradient(#0007,transparent 70%)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid #ffffff2e}
+.facts b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:30px;color:var(--gold);line-height:1}.facts span{font-size:14px;opacity:.85}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.shelf{order:-1}}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.about img{width:100%;border-radius:18px;display:block;box-shadow:0 20px 40px #0002}
+.about p{font-size:17px;max-width:36em}
+.about ul{padding:0;list-style:none;display:grid;gap:10px;margin:22px 0 0}.about li{padding-inline-start:26px;position:relative}.about li::before{content:"❦";position:absolute;inset-inline-start:0;color:var(--gold-ink)}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+/* catalog */
+.cat-head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px}
+.tools input{width:min(260px,100%)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px #0000001a}
+.pic{background:radial-gradient(80% 70% at 50% 60%,#fff 0,var(--tint) 100%);aspect-ratio:1/1;display:grid;place-items:center;padding:18px;border:0;width:100%}
+:root[data-theme=dark] .pic{background:radial-gradient(80% 70% at 50% 60%,#2a3d33 0,#17251f 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pic{background:radial-gradient(80% 70% at 50% 60%,#2a3d33 0,#17251f 100%)}}
+.pic{position:relative}.pic img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain;filter:drop-shadow(0 10px 10px #0002)}
+.pic .ph{font-size:44px;color:var(--gold-ink);text-align:center;font-size:15px}.pic .ph b{display:block;font-size:44px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kind{font-size:13px;color:var(--green2);font-weight:500}
+.card h3{font-size:20px}.scent{font-size:14px;color:var(--gold-ink);font-weight:500}
+.desc{font-size:14.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.var{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:14px;white-space:nowrap}
+.var[aria-pressed=true]{border-color:var(--green2);background:var(--tint);font-weight:700}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{font-size:22px;font-weight:700;white-space:nowrap}
+.mono{font-size:14px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:6px 0;color:var(--green2);text-align:start}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+/* library */
+.lib{background:var(--green);color:#fff}
+.lib .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.sheet{background:#ffffff0f;border:1px solid #ffffff26;border-radius:14px;padding:16px;text-align:start;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.sheet:hover{background:#ffffff1c}.sheet b{font-family:"Frank Ruhl Libre",serif;font-size:19px}.sheet span{font-size:14px;opacity:.8}
+.sheet em{font-style:normal;font-size:13px;color:var(--gold);margin-top:auto}
+/* glossary */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.ing{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ing b{font-family:"Frank Ruhl Libre",serif;font-size:18px}.ing p{margin:6px 0 8px;font-size:14.5px;color:var(--mute)}
+.ing small{font-size:13px;color:var(--green2)}
+/* modal + drawer */
+.scrim{position:fixed;inset:0;background:#0009;z-index:50;display:none}
+.scrim.on{display:block}
+.modal{position:fixed;z-index:60;inset:4vh 50% auto auto;transform:translateX(50%);width:min(980px,94vw);max-height:92vh;overflow:auto;background:var(--bg);border-radius:20px;display:none;box-shadow:0 30px 80px #0006}
+.modal.on{display:block}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.mgrid .pic{aspect-ratio:auto;height:min(84vh,560px);border-radius:0;position:sticky;top:0}
+.mbody{padding:clamp(18px,3vw,34px)}
+.x{position:absolute;inset-inline-end:14px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;z-index:2}
+.mono-sec{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.mono-sec h4{margin:0 0 6px;font-size:14px;color:var(--gold-ink);font-weight:700}
+.lead{font-size:18px;font-weight:500;color:var(--green2)}
+dl{margin:14px 0 0;display:grid;gap:12px}dt{font-weight:700}dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.note{background:var(--tint);border-radius:12px;padding:14px;font-size:15px;margin-top:16px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:40px;height:40px;border:0;background:none;font-size:18px}.qty span{min-width:28px;text-align:center;font-weight:700}
+@media(max-width:720px){.mgrid{grid-template-columns:1fr}.mgrid .pic{position:static;height:44vh}.modal{inset:0;transform:none;width:100%;max-height:100%;border-radius:0}}
+.drawer{position:fixed;z-index:60;top:0;bottom:0;inset-inline-start:0;width:min(460px,100vw);background:var(--bg);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:0 0 50px #0005}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dc{flex:1;overflow:auto;padding:16px 20px}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li img{width:64px;height:64px;object-fit:contain;background:var(--tint);border-radius:10px}
+.li b{display:block;font-size:15px}.li small{color:var(--mute)}
+.rm{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;padding:4px 0}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum{display:flex;justify-content:space-between;font-size:15px}.sum.t{font-size:19px;font-weight:700}
+form.co{display:grid;gap:10px;margin-top:14px}
+.co label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.co input,.co textarea,.co select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card)}
+.ship{display:grid;gap:8px}.ship label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:400}
+.proto{font-size:13px;color:var(--mute);background:var(--tint);border-radius:10px;padding:10px 12px}
+.toast{position:fixed;bottom:20px;inset-inline-end:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 20px;border-radius:999px;z-index:80;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+footer{background:#132a20;color:#dfe8e2}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer a{color:#fff}footer h3{font-size:19px;margin-bottom:8px;color:var(--gold)}
+.protobar{background:var(--gold);color:#1d2a10;text-align:center;font-size:14px;padding:6px 12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="protobar">אב-טיפוס לתצוגה · ההזמנות עדיין נשלחות בוואטסאפ, ותשלום מקוון יחובר בגרסה הסופית</div>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top"><img src="img/logo.jpg" alt="לוגו צמחי מרפא חיים"><span><b>צמחי מרפא חיים</b><small>Living Herbs Laboratory</small></span></a>
+ <nav class="nav"><a href="#catalog">הקטלוג</a><a href="#lab">המעבדה</a><a href="#library">מידע מקצועי</a><a href="#ingredients">מילון רכיבים</a><a href="#contact">צור קשר</a></nav>
+ <button class="cartbtn" id="openCart" aria-label="פתיחת הסל">הסל שלי<i id="cartCount">0</i></button>
+</div></header>
+<main id="top">
+<section class="hero band"><div class="wrap">
+ <div>
+  <h1><span>מעבדת בוטיק · רוקחות באיכות</span>טיפוח שנולד ממעבדה של צמחי מרפא</h1>
+  <p>קרמים, סרומים, שמנים וסבונים שפיתח חיים חזן, הרבליסט קליני וחוקר ותיק של פעילויות ביולוגיות. כל מוצר מגיע עם דף מידע מקצועי שמסביר מה יש בו ולמה.</p>
+  <div class="cta"><a class="btn gold" href="#catalog">לקטלוג המוצרים</a><a class="btn ghost" href="#library">המידע המקצועי</a></div>
+  <div class="facts"><div><b id="fCount">29</b><span>מוצרים בקטלוג</span></div><div><b id="fInfo">14</b><span>דפי מידע מקצועי</span></div><div><b id="fIng">0</b><span>רכיבים מוסברים</span></div></div>
+ </div>
+ <div class="shelf"><img src="img/line-creams.webp" alt="סדרת הקרמים לגוף ולידיים של Living Herbs Laboratory"></div>
+</div></section>
+
+<section class="about band" id="lab"><div class="wrap">
+ <img src="img/haim-lab.jpg" alt="חיים חזן במעבדה עם עשב טרי">
+ <div>
+  <h2>חיים חזן והמעבדה</h2>
+  <p>כל התכשירים והמוצרים שפותחו מבוססים על ידע וניסיון בין עשרות ומאות שנים של שימוש בצמחי מרפא, ועל ידע מחקרי מוכח. הפורמולות פותחו על ידי חיים חזן, הרבליסט קליני וחוקר ותיק של פעילויות ביולוגיות מגוונות מגובות במחקרים.</p>
+  <p class="mute">שיטות המיצוי, ההפקה והשימוש בחומרים צמחיים הם בדיוק המומחיות של המעבדה.</p>
+  <ul><li>מיוצר בסדרות קטנות במעבדת בוטיק</li><li>שמנים בכבישה קרה, תמציות צמחים ושמנים אתריים</li><li>לכל מוצר שקיפות מלאה ברכיבים ובתפקיד של כל אחד מהם</li></ul>
+ </div>
+</div></section>
+
+<section class="band" id="catalog" style="padding-top:0"><div class="wrap">
+ <div class="cat-head"><div><h2>הקטלוג</h2><p class="mute" id="catCount" style="margin:6px 0 0"></p></div>
+  <div class="tools"><input id="q" type="search" placeholder="חיפוש מוצר או רכיב" aria-label="חיפוש">
+  <select id="sort" aria-label="מיון"><option value="cat">לפי קטגוריה</option><option value="low">מחיר: מהנמוך</option><option value="high">מחיר: מהגבוה</option><option value="name">לפי שם</option></select></div></div>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="lib band" id="library"><div class="wrap">
+ <h2>ספריית המידע המקצועי</h2>
+ <p style="opacity:.85;max-width:40em">דפי המונוגרפיה מספרון המוצרים של המעבדה: מה ההיגיון מאחורי כל פורמולה, ואיזה תפקיד ממלא כל רכיב.</p>
+ <div class="grid" id="libGrid" style="margin-top:20px"></div>
+</div></section>
+
+<section class="band" id="ingredients"><div class="wrap">
+ <div class="cat-head"><div><h2>מילון רכיבים</h2><p class="mute" style="margin:6px 0 0">כל רכיב שמופיע בדפי המידע, ובאילו מוצרים הוא נמצא.</p></div>
+ <div class="tools"><input id="iq" type="search" placeholder="חיפוש רכיב, למשל אובליפיחה" aria-label="חיפוש רכיב"></div></div>
+ <div class="gl" id="gl"></div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="wrap">
+ <div><h3>צמחי מרפא חיים</h3><p>Living Herbs Laboratory<br>מעבדת הבוטיק של חיים חזן</p></div>
+ <div><h3>הזמנות ושאלות</h3><p id="contacts"></p></div>
+ <div><h3>משלוחים</h3><p>איסוף עצמי או משלוח עד הבית. אפשרויות המשלוח והתשלום הסופיות ייקבעו בגרסה המלאה של האתר.</p></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
+<aside class="drawer" id="drawer" aria-label="הסל"><div class="dh"><h3>הסל שלי</h3><button class="x" style="position:static" id="closeCart" aria-label="סגירה">×</button></div><div class="dc" id="dc"></div><div class="df" id="df"></div></aside>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="data">{"products": [{"id": "creams-0", "name": "קרם ידיים טיפולי", "scent": "אשכולית לימונית רענן", "category": "creams", "categoryName": "קרמי גוף וידיים", "description": "שתי אריזות באותו נפח: בקבוק PET לא שביר, מתאים לנסיעות, או זכוכית פרוסטד איכותית עם משאבה שחורה. מכיל רכיבים לטיפוח ולהזנת העור.", "variants": [{"ml": 60, "price": 27, "label": "בקבוק PET, 60 מ״ל (לא שביר, מתאים לנסיעות)"}, {"ml": 60, "price": 27, "label": "בקבוק זכוכית פרוסטד, 60 מ״ל"}], "defaultVariant": 1, "info": "hand-cream", "img": "img/creams-0.webp"}, {"id": "creams-1", "name": "קרם ידיים טיפולי", "scent": "ורדים וניל רגוע", "category": "creams", "categoryName": "קרמי גוף וידיים", "description": "אותו קרם בשתי אפשרויות אריזה: בקבוק PET או בקבוק זכוכית פרוסטד איכותית. ניחוח ורדים וניל רגוע.", "variants": [{"ml": 60, "price": 27, "label": "בקבוק PET, 60 מ״ל (לא שביר, מתאים לנסיעות)"}, {"ml": 60, "price": 27, "label": "בקבוק זכוכית פרוסטד, 60 מ״ל"}], "defaultVariant": 1, "info": "hand-cream", "img": "img/creams-1.webp"}, {"id": "creams-2", "name": "קרם גוף טיפולי", "scent": "אשכולית לימונית רענן", "category": "creams", "categoryName": "קרמי גוף וידיים", "description": "קרם גוף המשלב מגוון רכיבים להזנה ולטיפוח העור, בניחוח אשכולית לימונית רענן.", "variants": [{"ml": 250, "price": 42, "label": "250 מ״ל"}], "info": "body-cream", "img": "img/creams-2.webp"}, {"id": "creams-3", "name": "קרם גוף טיפולי", "scent": "ורדים וניל רגוע", "category": "creams", "categoryName": "קרמי גוף וידיים", "description": "קרם גוף להזנה ולטיפוח, באותו בקבוק של גרסת האשכולית לימונית ובניחוח ורדים וניל רגוע.", "variants": [{"ml": 250, "price": 42, "label": "250 מ״ל"}], "info": "body-cream", "img": "img/creams-3.webp"}, {"id": "creams-4", "name": "קרם גוף וידיים", "scent": "אשכולית לימונית רענן", "category": "creams", "categoryName": "קרמי גוף וידיים", "description": "לשימוש גם בגוף וגם בידיים. מרקם קליל, נמרח בקלות ונספג במהירות.", "variants": [{"ml": 125, "price": 28, "label": "125 מ״ל"}, {"ml": 250, "price": 42, "label": "250 מ״ל"}], "info": null, "img": "img/creams-4.webp"}, {"id": "creams-5", "name": "קרם גוף וידיים", "scent": "ורדים וניל רגוע", "category": "creams", "categoryName": "קרמי גוף וידיים", "description": "קרם קליל לגוף ולידיים, נספג במהירות ומותיר ניחוח ורדים וניל רגוע.", "variants": [{"ml": 125, "price": 28, "label": "125 מ״ל"}, {"ml": 250, "price": 42, "label": "250 מ״ל"}], "info": null, "img": "img/creams-5.webp"}, {"id": "wash-0", "name": "סבון פנים חמר אדום", "scent": "", "category": "wash", "categoryName": "ניקוי, רחצה ושיער", "description": "לחות מוגברת. משלב חמר לניקוי באמצעות ספיחה, לצד רכיבי ניקוי המסייעים לסלק לכלוך מפני העור בעדינות.", "variants": [{"ml": 100, "price": 30, "label": "100 מ״ל"}, {"ml": 150, "price": 38, "label": "150 מ״ל"}], "info": "face-soap", "img": "img/wash-0.webp"}, {"id": "wash-1", "name": "סבון פנים חמר ירוק", "scent": "", "category": "wash", "categoryName": "ניקוי, רחצה ושיער", "description": "לחות מוגברת. בגוון ירוק־בז׳ אפרפר עדין, עם מדבקת החמר הירוק החדשה.", "variants": [{"ml": 100, "price": 30, "label": "100 מ״ל"}, {"ml": 150, "price": 38, "label": "150 מ״ל"}], "info": "face-soap", "img": "img/wash-1.webp"}, {"id": "wash-2", "name": "סבון פנים לחות מוגברת", "scent": "", "category": "wash", "categoryName": "ניקוי, רחצה ושיער", "description": "מקציפים ממקור קוקוס וקנה סוכר, עם חומצה היאלורונית, אלוורה וגואר גאם. לניקוי ולשמירה על תחושת לחות.", "variants": [{"ml": 150, "price": 36, "label": "150 מ״ל"}], "info": "face-soap", "img": "img/wash-2.webp"}, {"id": "wash-3", "name": "סבון קצף אשכולית לימונית", "scent": "", "category": "wash", "categoryName": "ניקוי, רחצה ושיער", "description": "ניחוח חד, מרענן ומעודד. רשימת רכיבים קצרה בגישת Clean Label. לעור מגורה או פגוע ניתן להתייעץ על התאמת הבישום.", "variants": [{"ml": 225, "price": 22, "label": "225 מ״ל"}], "info": "foam-soap", "img": "img/wash-3.webp"}, {"id": "wash-4", "name": "ג׳ל רחצה טבעי", "scent": "", "category": "wash", "categoryName": "ניקוי, רחצה ושיער", "description": "אשכולית לימונית רענן או ורדים וניל רגוע. שני הניחוחות באותו נפח ובאותו מחיר.", "variants": [{"ml": 500, "price": 35, "label": "500 מ״ל · אשכולית לימונית רענן"}, {"ml": 500, "price": 35, "label": "500 מ״ל · ורדים וניל רגוע"}], "info": "shower-gel", "img": "img/wash-4.webp"}, {"id": "wash-5", "name": "שמפו פרימיום מרוכז", "scent": "", "category": "wash", "categoryName": "ניקוי, רחצה ושיער", "description": "מקציפים מנגזרות קוקוס וקנה סוכר. מכיל אינולין מצמח העולש ופרו־ויטמין B5 לטיפוח השיער והקרקפת.", "variants": [{"ml": 250, "price": 27, "label": "250 מ״ל"}, {"ml": 125, "price": 15, "label": "125 מ״ל"}], "info": null, "img": "img/wash-5.webp"}, {"id": "wash-6", "name": "מרכך שיער פרימיום", "scent": "", "category": "wash", "categoryName": "ניקוי, רחצה ושיער", "description": "מחומרים ממקור טבעי. מכיל שמני חוחובה, אובליפיחה וארגן, חומצה לאורית, פרו־ויטמין B5 וקרטין, בין היתר.", "variants": [{"ml": 250, "price": 28, "label": "250 מ״ל"}, {"ml": 125, "price": 15, "label": "125 מ״ל"}], "info": null, "img": "img/wash-6.webp"}, {"id": "face-0", "name": "קרם הזנה / קרם לילה", "scent": "", "category": "face", "categoryName": "טיפוח הפנים", "description": "מכיל שמני רימונים, אובליפיחה, נר הלילה ובוראג׳, חמאת שיאה, חומצה היאלורונית ופפטידים. בדגש על טיפוח עור מתבגר.", "variants": [{"ml": 50, "price": 98, "label": "50 מ״ל"}], "info": "night-cream", "img": "img/face-0.webp"}, {"id": "face-1", "name": "קרם לחות", "scent": "", "category": "face", "categoryName": "טיפוח הפנים", "description": "כמות מוגבלת של שמנים, בשילוב חומצה היאלורונית, סיבי אצות, אלוורה ופפטידים. מיועד למגוון סוגי עור.", "variants": [{"ml": 50, "price": 98, "label": "50 מ״ל"}], "info": "moist-cream", "img": "img/face-1.webp"}, {"id": "face-2", "name": "קרם עיניים משקם", "scent": "", "category": "face", "categoryName": "טיפוח הפנים", "description": "מכיל תמצית קפה, סנטלה אסייתית, רימונים, הממליס ופפטידים. לשקיות או כהויות ניתן להתייעץ על תכשיר ייעודי וממוקד.", "variants": [{"ml": 30, "price": 98, "label": "30 מ״ל"}], "info": "eye-cream", "img": "img/face-2.webp"}, {"id": "face-3", "name": "מסכת חמר אדום", "scent": "", "category": "face", "categoryName": "טיפוח הפנים", "description": "מועשרת בסיבי אצות ובחומצה היאלורונית. לניקוי עמוק ולהשלמת שגרת הטיפוח.", "variants": [{"ml": 100, "price": 42, "label": "100 מ״ל"}], "info": "clay-mask", "img": "img/face-3.webp"}, {"id": "face-4", "name": "מסכת חמר ירוק", "scent": "", "category": "face", "categoryName": "טיפוח הפנים", "description": "לניקוי ולהזנה במינרלים. מועשרת בסיבי עץ, אלוורה וחומצה היאלורונית, להשלמת הלחות.", "variants": [{"ml": 100, "price": 42, "label": "100 מ״ל"}], "info": "clay-mask", "img": "img/face-4.webp"}, {"id": "oils-0", "name": "סרום שמנים | Skin Superfood", "scent": "", "category": "oils", "categoryName": "סרומים, שמנים וחמאות", "description": "קטן 15, בינוני 30 וגדול 60 מ״ל. שמני הזנה ואסטרים למריחה קלילה: אובליפיחה, רימונים, ארגן, נגזרות חוחובה, קרטמוס וויטמין E.", "variants": [{"ml": 15, "price": 50, "label": "15 מ״ל"}, {"ml": 30, "price": 98, "label": "30 מ״ל"}, {"ml": 60, "price": 128, "label": "60 מ״ל"}], "info": "oil-serum", "img": "img/oils-0.webp"}, {"id": "oils-1", "name": "סרום פפטידים", "scent": "", "category": "oils", "categoryName": "סרומים, שמנים וחמאות", "description": "שלושה נפחים המאפשרים לשלב בשגרת הטיפוח גם בלי לרכוש כמות גדולה. פפטידים סיגנליים (שרשראות קצרות של חומצות אמינו) לטיפוח העור, עם כמות שומן מעטה ומרקם קליל.", "variants": [{"ml": 15, "price": 50, "label": "15 מ״ל"}, {"ml": 30, "price": 98, "label": "30 מ״ל"}, {"ml": 60, "price": 128, "label": "60 מ״ל"}], "info": "peptide-serum", "img": "img/oils-1.webp"}, {"id": "oils-2", "name": "סרום גוף | Skin Superfood", "scent": "", "category": "oils", "categoryName": "סרומים, שמנים וחמאות", "description": "מגוון רחב של שמנים ואסטרים: חוחובה ואסטר של חוחובה, אובליפיחה, ארגן, מקדמיה, נר הלילה, רימונים ועוד.", "variants": [{"ml": 120, "price": 38, "label": "120 מ״ל"}], "info": "body-serum", "img": "img/oils-2.webp"}, {"id": "oils-3", "name": "סרום שיער וקרקפת", "scent": "", "category": "oils", "categoryName": "סרומים, שמנים וחמאות", "description": "מכיל שמן ארגן, אובליפיחה, אסטרים של חוחובה, רוזמרין, מור, עץ התה ולבונה.", "variants": [{"ml": 60, "price": 42, "label": "60 מ״ל"}], "info": null, "img": "img/oils-3.webp"}, {"id": "oils-4", "name": "שמן עיסוי משופר", "scent": "", "category": "oils", "categoryName": "סרומים, שמנים וחמאות", "description": "לשימוש יומיומי ולעיסוי. מכיל שמן שקדים, אסטרים לסיוע בספיגה, ויטמין E ואובליפיחה, עם רכיבי הזנה לטיפוח העור.", "variants": [{"ml": 150, "price": 19, "label": "150 מ״ל"}, {"ml": 250, "price": 28, "label": "250 מ״ל"}], "info": "massage-oil", "img": "img/oils-4.webp"}, {"id": "oils-5", "name": "שמן חוחובה", "scent": "", "category": "oils", "categoryName": "סרומים, שמנים וחמאות", "description": "שמן בגוון זהוב, בעל זיקה להרכב השומני של העור. לשילוב בשגרת הטיפוח ובהתאם לסוג העור.", "variants": [{"ml": 60, "price": 15, "label": "60 מ״ל"}, {"ml": 100, "price": 18, "label": "100 מ״ל"}], "info": null, "img": "img/oils-5.webp"}, {"id": "oils-6", "name": "שמן קרטמוס (חריע)", "scent": "", "category": "oils", "categoryName": "סרומים, שמנים וחמאות", "description": "שמן חריע לטיפוח העור, בבקבוק השקוף עם הפקק השחור.", "variants": [{"ml": 60, "price": 15, "label": "60 מ״ל"}, {"ml": 100, "price": 18, "label": "100 מ״ל"}], "info": null, "img": "img/oils-6.webp"}, {"id": "oils-7", "name": "חמאת שיאה", "scent": "", "category": "oils", "categoryName": "סרומים, שמנים וחמאות", "description": "ניתן להזמין גם בגדלים נוספים לפי בקשה.", "variants": [{"ml": 100, "price": 20, "label": "100 מ״ל"}, {"ml": 250, "price": 38, "label": "250 מ״ל"}], "info": null, "img": "img/oils-7.webp"}, {"id": "extra-0", "name": "משחת שיניים מינרלית", "scent": "", "category": "extra", "categoryName": "טיפוח נוסף", "description": "צמחי מרפא, חימר ומינרלים. בגרסה ירוקה ובגרסה כחולה, עם המדבקות שצורפו. ללא SLS וללא גליצרין.", "variants": [{"ml": 100, "price": 35, "label": "100 מ״ל · ירוקה"}, {"ml": 100, "price": 35, "label": "100 מ״ל · כחולה"}], "info": null, "img": "img/extra-0.webp"}, {"id": "extra-1", "name": "ג׳ל רחצה לתינוק", "scent": "", "category": "extra", "categoryName": "טיפוח נוסף", "description": "100% ממקור טבעי, ללא חומרים משמרים. תמונת המוצר והמדבקה יתווספו בהמשך.", "variants": [{"ml": 250, "price": 38, "label": "250 מ״ל"}], "info": null, "img": null}, {"id": "extra-2", "name": "שמן אובליפיחה", "scent": "", "category": "extra", "categoryName": "טיפוח נוסף", "description": "שמן המופק מגריסת הפרי. צבעו בורדו־אדום אטום, ואינו שקוף.", "variants": [{"ml": 60, "price": 28, "label": "60 מ״ל"}, {"ml": 100, "price": 38, "label": "100 מ״ל"}], "info": null, "img": "img/extra-2.webp"}], "info": {"body-cream": {"title": "קרם גוף טיפולי", "lead": "עשיר בתמציות ורכיבים טיפוליים, מתאים לכל סוגי העור ובמיוחד לעור יבש וסדוק. בזכות רכיבים ייחודיים, נמרח ונספג בקלילות קטיפתית. מרכיבים טבעיים בלבד.", "why": "מדוע קראנו לו קרם גוף טיפולי? הקפדנו על הרכיבים הטיפוליים, התמציות והשמנים, שבהגדרתם הם משקמי עור.", "items": [["שמן אובליפיחה", "מופק מפירות הצמח. עשיר בקרטנואידים המעניקים גמישות ולכן מונע היסדקויות. הצמח ידוע ביכולותיו המדהימות לחיזוק ואיחוי העור. נוגד חימצון חזק."], ["תמצית קלנדולה וקמומיל", "שילוב משקם ומגמיש עור, מרגיע דלקות וגירויים."], ["אלנטואין", "אלקלואיד צמחי היעיל לחידוש ואיחוי רקמות, מצוין לטיפול בגירויים."], ["שמן טאמאנו", "עוצמתי בטיפוח, שיקום וטיפול בפגעי עור."], ["ויטמין E", "מהחשובים ביותר לשיקום נזקי עור. מזין, נוגד דלקת, מגן מפני חמצון. כדי להפיק את המיטב, אנחנו משתמשים בקומפלקס של ויטמין E."], ["פרו ויטמין B5", "נועד לטיפול בגירויי עור, התגלה כמזין, מגמיש, מרכך ומעניק תחושה קטיפתית."], ["אלוורה, סיבי אצות וגואר גאם", "פוליסכרידים מעניקי לחות עוצמתיים האוחזים ומעניקים לחות עוצמתית השומרת על גמישות העור ולכן מונעת היסדקויות ויובש."], ["שמנים צמחיים בכבישה קרה", "קיק, נבט חיטה, שקדים וחמאת שיאה, כל אחד מהשמנים תורם את הפעילות הייחודית שלו לבריאות ושיקום העור."], ["שמנים אתריים", "לבנדר, מור ולבונה הנוגדים דלקת ומשקמים."], ["אסטרים של שמנים", "נגזרות של שמנים, במבנה ייחודי וקטן במיוחד. משמשים כממס המסייע לקרם ולחומרים הטיפוליים להיספג ביעילות. מגוון האסטרים שבחרנו מעניקים לקרמים את התחושה האהובה והמבוקשת."]], "note": ""}, "hand-cream": {"title": "קרם ידיים טיפולי", "lead": "קרם הידיים עשיר בתמציות וחומרים טיפוליים איכותיים המשקמים את העור, תורמים להזנתו ומגמישים אותו. יחד עם זאת המרקם נשאר נעים במיוחד, נספג וקליל.", "why": "עור הידיים חשוף לחומרים, מגע, שטיפה ויובש, לכן בחרנו להשתמש בשמנים, חומרים ותמציות הנותנים מענה לכל התנאים האלו. השימוש בחומרים הייחודיים בכמויות ובמינונים המדויקים זו הסיבה שקראנו לו קרם ידיים טיפולי.", "items": [["שמן אובליפיחה", "ידוע בסגולותיו לחיזוק ושיקום, עשיר בקרטנואידים המגמישים את העור, משתמשים בשמן זה לאיחוי עור פגוע ופצוע."], ["שמן קיק", "מכיל חומצת שומן ייחודית, הוכח כמשקם ומעודד התחדשות רקמה."], ["חמאת שיאה", "מסייעת בשמירה ושיקום עור פגוע."], ["תמציות צמחים קלנדולה וקמומיל", "משקמות עור, מרגיעות דלקות, אנטי ספטי, אנטי חיידקי עדין."], ["אלנטואין", "מחזק רקמות, מעודד חידוש ונוגד גירויים."], ["שמן טאמאנו", "משקם ומטפל עוצמתי בפגעי עור."], ["קומפלקס ויטמין E", "מהויטמינים הידועים ביותר בהקשר בריאות העור. ויטמין E מזין ומשקם נזקי עור, נוגד דלקת, מגן מפני חמצון. כדי להפיק את המיטב, אנחנו משתמשים בקומפלקס של ויטמין E."], ["פרו ויטמין B5", "נועד לטיפול בגירויי עור, התגלה כמזין, מגמיש, מרכך, מעניק תחושה קטיפתית."], ["אסטרים של שמנים", "נגזרות של שמנים, במבנה ייחודי המשמש כממס המסייע לחומרים הטיפוליים להיספג ביעילות. מגוון האסטרים שבחרנו גם מעניקים לקרם את התחושה הקלילה."], ["שמנים אתריים", "נוגדי דלקת, משקמים."]], "note": ""}, "foot-cream": {"title": "קרם רגליים טיפולי", "lead": "קרם הרגליים הטיפולי שלנו עשיר בחומרים המתאימים לטיפול, להקלה ולמניעה של עור יבש וסדוק.", "why": "מדוע טיפולי? קרם הרגליים שלנו עשיר בחומרים טיפוליים ואיכותיים בדיוק ובמינון המותאם במיוחד לשיקום, טיפול ומניעה של היסדקות ויובש בעור.", "items": [["חמאת קקאו", "חמאה צפופה ועוטפת, עשירה בחומצות שומן ייחודיות המסייעות למניעת יובש, הגמשה ושיקום העור."], ["חמאת שיאה", "חמאה עשירה ונספגת בקלות לעור יבש וגס, משקמת, מזינה, מונעת גירויים ומתאימה במיוחד לעור סדוק ויבש."], ["שמן אובליפיחה", "ידוע בסגולותיו לחיזוק ושיקום, עשיר בקרטנואידים המגמישים את העור, משתמשים בשמן זה לאיחוי עור פגוע ופצוע."], ["אלנטואין", "אלקלואיד צמחי היעיל לחידוש ואיחוי רקמות, מצוין לטיפול בגירויים."], ["אבץ אוקסיד", "מינרל נוגד דלקת וגירויים עוצמתי, משמש גם כ\"טלק\" טבעי."], ["חומרים מעשירי לחות", "אלוורה, אלגינת וגואר גאם, מעניקים לחות עוצמתית שמגמישה ומסייעת לאיחוי סדקים ושיקום של העור."], ["שמנים טבעיים", "קיק, שקדים, נבט חיטה, שמנים אתריים ועוד."]], "note": ""}, "moist-cream": {"title": "קרם פנים - לחות", "lead": "קרם עשיר במגוון של חומרים אוחזי ומחדירי לחות עוצמתיים שתפקידם לשמור על גמישות ושלמות העור. נותן חיוניות והגנה מפני היסדקות וחימצון. הקרם במרקם קליל, המתאים לשימוש יומיומי ונקרא לעיתים גם \"קרם יום\".", "why": "מה ההבדל בין קרם לחות לקרם ההזנה? ההבדל העיקרי הוא של היחסים בין השמנים והחמאות, לבין החומרים המסיסים במים ואוחזי הלחות, הנמצאים בכמות גבוהה יותר בקרם הלחות שלנו.", "items": [["חומצה היאלורונית", "רב־סוכר אמיני אוחז לחות עוצמתי, חשוב לאזורי העור החשופים יותר לתנאי איבוד לחות."], ["אלוורה, סיבי אצות וגואר גאם", "פוליסכרידים מעניקים לחות עוצמתית המסייעת לגמישות, איחוי ושיקום העור."], ["קולגן טריפפטיד", "קולגן קצר שרשרת לכן מצליח למלא קמטוטים ויוצר שכבת סגירה השומרת על הלחות, מעניק גמישות."], ["פלמיטויל טריפפטיד", "פפטיד סיגנלי, המעודד ייצור קולגן ברקמת החיבור. זהו רכיב קטן ביותר ולכן פעיל בשכבות עמוקות יותר מכל רכיב קוסמטי אחר המשפיע ישירות על ייצור קולגן!"], ["פרו ויטמין B5", "מזין, מגמיש ומרכך עור, נוגד גירויים."], ["שמן טאמאנו", "שמן באיכות רפואית לשיקום וטיפול בנגעי עור וגירויים. מופק מפרי הצמח."], ["שמני הזנה", "בכמות מדויקת לקרם לחות; שמן מקדמיה, שמן קיק, שמן זרעי משמש, שמן זרעי ענבים, אובליפיחה, קומפלקס ויטמין E."], ["שמנים אתריים", "לבנדר, לבונה, מור, זרעי גזר, הדס - קומפלקס להגנה ולשיקום עור."]], "note": ""}, "night-cream": {"title": "קרם פנים - הזנה", "lead": "עשיר בכ־37% שמני הזנה ייחודיים ובתמציות וחומרים פעילים החשובים לשמירה על בריאות, חיוניות וגמישות העור.", "why": "מה ההבדל בין קרם לחות לקרם ההזנה? ההבדל העיקרי הוא של היחסים בין חומרי הלחות מסיסי המים, לבין כמות החמאות ושמני ההזנה הנמצאים ביחס גבוה יותר בקרם ההזנה. קרם ההזנה העשיר שלנו מתאים לכל סוגי העור, במיוחד לעור יבש ולעור מתבגר.", "items": [["חומצה היאלורונית", "רב־סוכר אמיני אוחז לחות עוצמתי לשכבת העור החיצוני. מונע היסדקות ומעניק חיוניות."], ["קולגן טריפפטיד", "חלבון קצר שרשרת, לכן מחלחל, חודר ומעניק מילוי לקמטוטים ויוצר שכבת סגירה לשמירה על העור."], ["פלמיטויל טריפפטיד", "זהו פפטיד סיגנאלי, המעודד ייצור קולגן ברקמת החיבור. זהו רכיב קטן ביותר ולכן פעיל בשכבות עמוקות יותר מכל רכיב קוסמטי אחר המשפיע ישירות על ייצור קולגן!"], ["פרו ויטמין B5", "מזין, מגמיש ומרכך עור, נוגד גירויים."], ["שמן מקדמיה", "משקם, מזין, משפר גמישות ואלסטיות, במרקם דק ונספג."], ["שמן קיק", "שמן מזרעי קיקיון מכיל חומצת שומן ייחודית המעודדת התחדשות ומזינה."], ["שמן אובליפיחה", "מאחה ומחזק רקמות, מגמיש עשיר בקרטנואידים, נוגד חימצון."], ["שמן טאמאנו", "שמן באיכות רפואית מפרי הצמח, לשיקום וטיפול בנגעי עור וגירויים."], ["בנוסף", "חמאת שיאה, שמן זרעי משמש, ויטמין E קומפלקס, פרו ויטמין B5, בשילוב חומרי תיחלוב צמחיים יוצרים שכבת הגנה Barrier ומסייעים לשמירת הלחות והאלסטיות של העור. שכבה זו מגנה על העור מפני התייבשות וגורמים סביבתיים."], ["שמנים אתריים", "לבנדר, לבונה, מור, זרעי גזר והדס - קומפלקס המגן ומשקם עור."]], "note": ""}, "peptide-serum": {"title": "סרום פפטידים - לחות (פנים)", "lead": "סרום פפטידים מיוחד לחיזוק רקמת חיבור העור-קולגן, מעודד יצור קולגן, מטפל בסימני קמטים, מעניק ברק וחיוניות, ממצק את העור.", "why": "מהו סרום? בהגדרה סרום הוא תכשיר נוזלי. בקוסמטיקה, הינו תכשיר מרוכז של חומרים פעילים, בשונה מקרם שמכיל גם חומרים המכונים 'גוף הקרם', לו תפקיד שונה הנקרא (Barrier). לכן בסרום יש אחוזים גבוהים יותר של חומרים פעילים. סרום הפפטידים מתאים לכל סוגי העור - יבש רגיל ושמן. סרום הפפטידים שלנו מכיל מעט שמנים והרבה חומרים מסיסי מים.", "items": [["פפטידים", "חוליות קטנות המרכיבות את החלבון. לפפטידים שונים תפקידים שונים."], ["פלמיטויל טריפפטיד", "פפטיד מהפכני בתחום הקוסמטיקה! זהו פפטיד סיגנאלי המאותת לייצור קולגן, כמו בשלבי איחוי ריקמה. זהו הפפטיד הקטן הפעיל בשכבות עמוקות יותר מכל חומר קוסמטי אחר המשפיע על ישירות על רקמת החיבור-קולגן."], ["חומצה היאלורונית", "חלבון הקשור לסוכר, מחזיק ומעניק לחות וחיוניות עוצמתי. משפר את גמישות העור ומונע היסדקויות."], ["קולגן טריפפטיד", "שרשראות קצרות של קולגן, ממלא סדקים וקימטוטים, יוצר שכבה דקה ממצקת ומגנה על העור מפני התייבשות."], ["חומצה קוג'ית, אלנטואין, פרו ויטמין B5, סיבי אצות ואלוורה ועוד", "חומרים המעניקים חוזק והזנה לעור."], ["שמנים אתריים", "לבונה, מור, לבנדר, הדס ודפנה המעולים לחיזוק ולשיקום עור."]], "note": "זה מוצר העובד מצוין בשילוב עם סרום השמנים. שני סוגי הסרומים הופרדו לפי קבוצות חומרים – מסיסי שמן ומסיסי מים כדי להפחית שימוש בחומרים קושרים ובכך לשמור על ריכוז גבוה של רכיבים פעילים. ההפרדה מאפשרת את השימוש במינון מדויק בין הפאזה השומנית לפאזה המימית, בהתאם לצרכים המשתנים כגון יום, לילה, קיץ, חורף, מצב וסוג עור."}, "oil-serum": {"title": "סרום שמנים - הזנה (פנים)", "lead": "מזין, מגמיש, מחזק ושומר על העור מפני היסדקות, חימצון והתייבשות. מכיל חומרי הזנה עוצמתיים המסיסים בשמן. סרום השמנים מזין במיוחד לרקמה השומנית של מעטפת תאי העור.", "why": "מהו סרום? סרום בהגדרה הוא תכשיר נוזלי. בקוסמטיקה הינו תכשיר מרוכז של חומרים פעילים, בשונה מקרם שמכיל גם חומרים המכונים 'גוף הקרם' שתפקידו שונה. בשל כך, בסרום יש אחוזים גבוהים יותר של חומרי הזנה. סרום השמנים שלנו מתאים לכל סוגי העור, במיוחד לעור מתבגר ולעור יבש.", "items": [["שמן מקדמיה", "משקם, מזין, משפר גמישות ואלסטיות, במרקם דק ונספג."], ["שמן זרעי רימונים", "מקטין נפיחות, מזין ומחזק עור, מטפל בנימי דם בולטים, מכיל חומצת שומן ייחודית לרימון (חומצה פומיקית)."], ["שמן נבט חיטה", "נוגד חימצון, משקם ומגמיש עור."], ["שמן חוחובה", "מעניק גמישות וברק, מסייע בהחדרה של חומרי הזנה."], ["שמן אובליפיחה", "עשיר בקרטנואידים וידוע בסגולותיו לחיזוק שיקום והגמשת העור, נוגד חימצון חזק."], ["קומפלקס ויטמין E", "אחד מהויטמינים הידועים ביותר בהקשר בריאות העור. ויטמין E מזין ומשקם נזקי עור, נוגד דלקת, מגן מפני חמצון - אנטי אייג'ינג קלאסי."], ["אסטרים של שמנים שלושה סוגים", "נגזרות של שמנים במבנה ייחודי וקטן במיוחד. משמשים כממס המסייע לחומרים הפעילים להיספג בקלות. מאפשרים גם לשמנים הסמיכים והעשירים ביותר, להפוך למרקם דק וקליל שנספגים וחודרים בקלות."], ["שמנים אתרים", "לבונה, הדס, דפנה, לבנדר ומור, המוכחים כמחזקים ומשקמים עור."]], "note": "סרום זה עשיר בחומרי הזנה ושיקום המסיסים בשמן. עובד מצוין גם ביחד עם סרום פפטידים, עם קרם ובפני עצמו. שני סוגי הסרומים הופרדו לפי קבוצות חומרים – מסיסי שמן ומסיסי מים כדי להפחית שימוש בחומרים הקושרים שמן ומים ובכך לשמור על ריכוז גבוה של רכיבים פעילים. ההפרדה מאפשרת את השימוש במינון מדויק, בין שומנים לפאזה המימית, בהתאם לצרכים המשתנים כגון יום, לילה, קיץ חורף, מצב וסוג עור."}, "body-serum": {"title": "שמן הזנה - סרום גוף", "lead": "תערובת של שמנים להזנה ושמירה על שלמות העור, תוך טיפול ומניעה של יובש. נספג בקלות למרות היותו שמן, בזכות אסטרים של שמנים שנבחרו בקפידה.", "why": "מהו סרום? בהגדרה, סרום הוא תכשיר נוזלי. בקוסמטיקה הינו תכשיר מרוכז של חומרים פעילים, בשונה מקרם שמכיל גם חומרים המכונים 'גוף הקרם' שתפקידו שונה. בשל כך, לסרום יש ריכוז גבוה בהרבה של חומרי הזנה וטיפול.", "items": [["שמן אובליפיחה", "מופק מפירות הצמח. עשיר בקרטנואידים המעניקים גמישות ובכך מונע היסדקויות. הצמח ידוע ביכולותיו המדהימות לחיזוק ואיחוי העור. נוגד חימצון חזק במיוחד."], ["שמן קיק", "מופק מזרעי צמח הקיקיון, לשמן זה יש חומצת שומן ייחודית שלא נמצאת בשמנים אחרים. חומצה זו יעילה לשיקום העור, גמישות והזנה לבריאות כללית של רקמות אפיתל."], ["שמן מקדמיה", "חדיר, מגמיש עוצמתי, מזין ומשפר גמישות אלסטיות."], ["שמני הזנה צמחיים", "באיכות גבוהה וברמה טיפולית משקמת; נבט חיטה, שקדים, זרעי משמש, ועוד."], ["אסטרים של שמנים", "משמשים כממס לחומרים השונים ומסייעים לשמנים העשירים והסמיכים לחלחל ו'להיספג' ביעילות. מגוון האסטרים שבחרנו הם שמסייעים למרקם הקליל, הדק והנקי."], ["קומפלקס ויטמין E", "חיוני לגמישות ושלמות העור, נוגד חימצון חזק, שומר על איכות וחיוניות השמנים שבתכשיר."], ["שמנים אתריים", "לבונה, לבנדר, דפנה, ברוש המחזקים את דפנות הנימים, נוגדי דלקת ומשפרי זרימה."]], "note": ""}, "eye-cream": {"title": "קרם עיניים מיוחד", "lead": "קרם המותאם לרקמת העור השונה שסביב העיניים. הקרם מחזק טונוס רקמה, בעל מרקם צפוף עשיר, מכיל חומרים ייעודיים וייחודיים להקטנת נפיחויות ולמניעת קימטוטים האופיניים לאיזור העיניים.", "why": "מה חשוב בקרם עיניים בשונה מקרמים אחרים? השיקולים החשובים ביצירת הפורמולה של הקרם נבע מההבדל המשמעותי בסוג רקמת העור שיש מתחת וסביב העיניים. באיזור זה, יש פחות רקמה שרירית ושומנית מכל איזור הפנים לכן העור יותר רגיש ודק, והתמיכה בדפנות הנימים מעטה. לכן עלול להוביל לנטייה לקמטים, ו\"שקיות\". החומרים הייחודיים בקרם העיניים שלנו, נותנים מענה לצרכים אלו.", "items": [["שמן זרעי רימונים", "מכווץ ומחזק את דפנות כלי הדם."], ["שמן קיק", "שמן ייחודי, מצוין להזנה ומניעת קמטים."], ["שמן אובליפחה", "משקם עור, מחזק ומעניק טונוס ואלסטיות לדפנות כלי דם."], ["תמצית צמח הממליס", "מעניק טונוס, מטפל בנפיחויות ומכווץ דפנות נימים."], ["מיצוי צמח קומפרי", "יעיל בחיזוק בניית רקמות וצמצום נפיחויות של כלי דם."], ["תמצית קפה ירוק", "מפחית נפיחויות ומחזק רקמות."], ["קומפלקס ויטמין E", "מזין ומשקם נזקי עור, נוגד דלקת, מגן מפני חמצון - אנטי אייג'ינג קלאסי."], ["חמאת שיאה", "מזין ומייצב רקמה עוצמתי."], ["פרו ויטמין B5", "מעניק גמישות, מרכך ונוגד וגירויים."], ["פלמיטויל טריפפטיד", "פפטיד סיגנלי המעודד ייצור קולגן - חלבון רקמת החיבור."], ["קולגן קצר שרשרת", "מעניק מילוי ממצק, יוצר שכבת הגנה מפני איבוד לחות."], ["שמנים אתריים", "לבנדר, מור, הליקריסוס."]], "note": ""}, "massage-oil": {"title": "שמן עיסוי משופר", "lead": "שמן העיסוי מתאים לעיסוי וגם למריחה לעור יבש.", "why": "מדוע קראנו לו משופר? בתכשיר שלנו יש קומפלקס של ויטמיני E המזינים ומגמישים את העור, וגם שומרים על איכות השמן לאורך זמן מפני התחמצנות.", "items": [["שמן אובליפיחה", "עשיר בקרטנואידים משקמי עור."], ["שמנים צמחיים בכבישה קרה", "שקדים, משמש וזרעי ענבים הידועים כבריאים, מגמישים לעור ומזינים. שמנים בסמיכות ומרקם מאוזנים, מותאם לעיסוי ומריחה."], ["אסטרים של שמנים", "הוספנו גם אסטרים של שמנים כדי לווסת סמיכות ולשפר את יכולת המריחה והספיגה בקצב מדורג."], ["קומפלקס ויטמין E", "מזין ומשקם נזקי עור, נוגד דלקת, מגן מפני חמצון - אנטי אייג'ינג קלאסי."], ["שמן לבנדר עדין", "ריח מרגיע, נוגד גירויים ומשקם עור."]], "note": ""}, "face-soap": {"title": "סבון פנים מיוחד - לחות מוגברת", "lead": "מתאים במיוחד לאיזורי עור עדינים ורגישים בדגש על עור הפנים. מכיל ריכוז גבוה של חומרי לחות עוצמתיים כבסיס הסבון. התכשיר מנקה במידה מדויקת ומזין לחות בכל שטיפה.", "why": "הרכבנו פורמולה עם ריכוז גבוה של חומרים מחזיקי ומעניקי לחות שממש מטפחים. עור הפנים הוא רגיש וחשוף ביותר, בשל כך בחרנו בקפידה את חומרי הסבון פעילי השטח. חומרי סבון הפנים הם טבעיים, עדינים וידידותיים.", "items": [["קוקוס בטאין אמיד", "נגזרת מאוד ספציפית המופקת משמן קוקוס לכן אינו מייבש וללא ריח קוקוס."], ["קוקויל איזנטיונט", "מופק מחומצות שומן של קוקוס, לא מייבש וללא ריח קוקוס."], ["חומצה היאלורונית", "גלוקופרוטאין מחזיק לחות עוצמתי מעניק מרקם מרכך לסבון."], ["סיבי אצות, אלוורה וגואר גאם", "פוליסכרידים אוחזי ומעניקי לחות עוצמתיים. בשל ריכוזם הגבוה, פועלים מיד במגע עם העור."], ["אסטרים של שמנים", "נגזרות שמן קצרות בעלות מרקם דק וקליל, מסייעים ליצירת לחות והגנת העור."], ["פרו ויטמין B5", "מעניק גמישות, ריכוך וקטיפתיות, נוגד וגירויים."], ["שמנים אתריים", "לבנדר, הדס ולבונה, ריח מרגיע, נוגד דלקת וגירויים."]], "note": ""}, "foam-soap": {"title": "סבון קצף", "lead": "מתאים מאוד לכל סוגי העור, עשוי משלושה סוגי חומרים בלבד! כל החומרים טבעיים. מתאים במיוחד לעור רגיש הזקוק לסבון עם מינימום חומרים.", "why": "החומר המקציף טבעי, המנקה ביעילות מבלי לייבש. מגיע בבקבוק מקציף המאפשר שימוש בריכוז מדויק וחסכוני במיוחד! עשוי מחומרים טבעוניים וידידותיים לעור ולסביבה.", "items": [["קוקוס בטאין אמיד", "חומר זה הוא נגזרת מאוד ספציפית המופקת משמן קוקוס, לכן אינו מייבש וללא ריח קוקוס. חומר זה עדין במיוחד ומתאים גם לתינוקות."], ["פרו ויטמין B5", "מגמיש, מרכך ומקטין גירויים."], ["שמנים אתריים", "בתוספת שמנים אתריים."]], "note": ""}, "shower-gel": {"title": "ג'ל רחצה מיוחד", "lead": "ג'ל הרחצה שלנו עשוי מפעילי שטח טבעיים בלבד! הערבוב ביניהם יוצר מרקם של ג'ל לחות מקציף ומהנה.", "why": "עשוי מחומרים טבעיים, עדינים וידידותיים לעור, מנקה בעוצמה מדויקת מבלי לפגוע בלחות הטבעית של העור.", "items": [["קוקוס בטאין אמיד", "מופק מקוקוס! מנקה יסודי ועדין, ידידותי לעור ולסביבה. מופק מנגזרת ספציפית מתוך שמן הקוקוס, לכן אינו מריח כמו קוקוס ואינו מייבש!"], ["דציל גלוקוזיד", "פעיל שטח עדין, מופק מתירס וקוקוס ומתאים גם לתינוקות."], ["סודיום סרקוזינט", "פעיל שטח, מקציף טבעי ועדין שאינו פוגע בלחות ובשומן הטבעיים של העור. מופק מחומצת האמינו מתיל גליצין."], ["פרו ויטמין B5", "שימש לטיפול בגירויים, בקוסמטיקה הוא משמש גם להגמשה ולריכוך יעילים לשיער ולעור."], ["שמנים אתריים", "בישום שמנים טבעי. משמר טבעי צמחי ידידותי - EHG."]], "note": ""}, "clay-mask": {"title": "מסיכת חימר - הזנה וניקוי", "lead": "מסיכת החימר מסייעת בניקוי העור על ידי ספיחה, טיהור ונטרול של חומרי פסולת מזיקים ובמקביל החימר מעניק מינרלים וחומרים התורמים לחיזוק חיוניות והזנת העור.", "why": "מהו חימר? חימר הינו סלע שנשחק במשך תקופות ארוכות, חומר זה והקרקע שבסביבתו יצרו תערובת בעלת פעילויות משמעותיות נדירות! השוני בין סוגי הסלע והטבע שמסביבו, יוצרים את ההבדל בין רכיבי החימר ופעילותם. בשל הרכב המינרלים הסילקטים הייחודי, יש לחימר מטען אלקטרוני משמעותי הסופח וממש חולץ חומרים היושבים על פתחי תעלות החלב-הנקבוביות, מנקה בעדינות תאי עור ישנים ותורם לחידוש. החימר מזין ומעניק מינרלים חיוניים המחזקים את העור ותורמים פעילויות נוספות בהתאם לייחודו של כל חימר.", "items": [["פרו ויטמין B5", "מעניק גמישות, תחושה קטיפתית, נוגד ומטפל בגירויים."], ["חומרי לחות ושיקום", "המופקים מאלוורה, אלגינת-אצות וגואר גאם המרככים ומסייעים לחימר לבצע את פעולת הניקוי וההזנה."]], "note": ""}}, "contacts": [{"label": "Living Herbs Laboratory · 052-6170042", "phone": "972526170042"}, {"label": "טואי · 054-5396114", "phone": "972545396114"}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const P=D.products,I=D.info,C=D.contacts;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nis=n=>'₪'+n;
+const CATS=[['all','כל המוצרים']];P.forEach(p=>{if(!CATS.some(c=>c[0]===p.category))CATS.push([p.category,p.categoryName])});
+const minP=p=>Math.min(...p.variants.map(v=>v.price));
+let cat='all',q='',sort='cat';const sel={};
+let cart=[];try{cart=JSON.parse(localStorage.getItem('lh-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('lh-cart',JSON.stringify(cart))}catch(e){}};
+const byId=id=>P.find(p=>p.id===id);
+const prodsFor=k=>P.filter(p=>p.info===k);
+/* ingredients index */
+const norm=n=>n.replace('אובליפחה','אובליפיחה').replace(/^קומפלקס ויטמין E$/,'ויטמין E').replace('חומצה הילארונית','חומצה היאלורונית').replace(/^שמנים אתרים$/,'שמנים אתריים').trim();
+const ING={};Object.entries(I).forEach(([k,s])=>s.items.forEach(([n,t])=>{if(n==='בנוסף')return;const m=norm(n);(ING[m]||(ING[m]={name:m,text:t,sheets:[]})).sheets.includes(k)||ING[m].sheets.push(k)}));
+const INGS=Object.values(ING).sort((a,b)=>b.sheets.length-a.sheets.length||a.name.localeCompare(b.name,'he'));
+$('fCount').textContent=P.length;$('fInfo').textContent=Object.keys(I).length;$('fIng').textContent=INGS.length;
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+const pic=(p,lz=1)=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}"${lz?' loading="lazy"':''}>`:`<div class="ph"><b>❦</b>תמונה בקרוב</div>`;
+function card(p){const v=sel[p.id]??(p.defaultVariant||0);
+ return `<article class="card"><button class="pic" data-open="${esc(p.id)}" aria-label="פרטים על ${esc(p.name)}">${pic(p)}</button><div class="body">
+ <div class="kind">${esc(p.categoryName)}</div><h3>${esc(p.name)}</h3>${p.scent?`<div class="scent">${esc(p.scent)}</div>`:''}
+ <div class="desc">${esc(p.description)}</div>
+ ${p.info?`<button class="mono" data-open="${esc(p.id)}" data-tab="info">למידע המקצועי ולרכיבים</button>`:''}
+ <div class="vars">${p.variants.map((x,i)=>`<button class="var" data-var="${esc(p.id)}" data-i="${i}" aria-pressed="${i===v}">${esc(x.label.split(' (')[0])}</button>`).join('')}</div>
+ <div class="row"><span class="price">${nis(p.variants[v].price)}</span><button class="btn sm" data-add="${esc(p.id)}">הוספה לסל</button></div></div></article>`}
+function renderGrid(){
+ const t=q.trim();let L=P.filter(p=>(cat==='all'||p.category===cat)&&(!t||[p.name,p.scent,p.description,p.categoryName,...(p.info?I[p.info].items.map(i=>i[0]):[])].join(' ').includes(t)));
+ if(sort==='low')L.sort((a,b)=>minP(a)-minP(b));if(sort==='high')L.sort((a,b)=>minP(b)-minP(a));if(sort==='name')L.sort((a,b)=>a.name.localeCompare(b.name,'he'));
+ $('grid').innerHTML=L.length?L.map(card).join(''):`<div class="empty">לא נמצאו מוצרים. נסו מילה אחרת או קטגוריה אחרת.</div>`;
+ $('catCount').textContent=`${L.length} מתוך ${P.length} מוצרים`;
+ $('chips').innerHTML=CATS.map(([k,n])=>`<button class="chip" data-cat="${esc(k)}" aria-pressed="${k===cat}">${esc(n)}</button>`).join('')}
+function monograph(k){const s=I[k];if(!s)return'';
+ return `<div class="mono-sec" id="monoSec"><h4>מידע מקצועי · ${esc(s.title)}</h4><p class="lead">${esc(s.lead)}</p>${s.why?`<p>${esc(s.why)}</p>`:''}
+ <h4 style="margin-top:18px">גאים ברכיבים</h4><dl>${s.items.map(([n,t])=>`<div><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>${s.note?`<div class="note">${esc(s.note)}</div>`:''}</div>`}
+let mq=1;
+function openProduct(id,tab){const p=byId(id);if(!p)return;const v=sel[p.id]??(p.defaultVariant||0);mq=1;
+ $('modal').innerHTML=`<button class="x" data-close aria-label="סגירה">×</button><div class="mgrid"><div class="pic">${pic(p,0)}</div><div class="mbody">
+ <div class="kind">${esc(p.categoryName)}</div><h2 id="mTitle" style="font-size:34px;margin-top:4px">${esc(p.name)}</h2>${p.scent?`<div class="scent" style="font-size:16px">${esc(p.scent)}</div>`:''}
+ <p>${esc(p.description)}</p>
+ <div class="vars">${p.variants.map((x,i)=>`<button class="var" data-var="${esc(p.id)}" data-i="${i}" aria-pressed="${i===v}">${esc(x.label)} · ${nis(x.price)}</button>`).join('')}</div>
+ <div class="row" style="margin-top:16px;justify-content:flex-start;gap:14px;flex-wrap:wrap"><span class="price" id="mPrice">${nis(p.variants[v].price)}</span>
+ <span class="qty"><button data-mq="1" aria-label="הוספת יחידה">+</button><span id="mQty">1</span><button data-mq="-1" aria-label="הפחתת יחידה">−</button></span>
+ <button class="btn" data-add="${esc(p.id)}" data-modal>הוספה לסל</button></div>
+ ${p.info?monograph(p.info):`<div class="mono-sec"><p class="mute">דף מידע מקצועי למוצר זה עדיין לא נמצא בספרון. אפשר להתייעץ עם חיים בוואטסאפ.</p></div>`}
+ </div></div>`;show('modal');if(tab==='info'&&$('monoSec'))setTimeout(()=>$('monoSec').scrollIntoView({block:'start'}),60)}
+function openSheet(k){const s=I[k],L=prodsFor(k);
+ $('modal').innerHTML=`<button class="x" data-close aria-label="סגירה">×</button><div class="mbody" style="max-width:760px;margin:0 auto">
+ <div class="kind">ספריית המידע המקצועי</div><h2 id="mTitle" style="font-size:34px;margin-top:4px">${esc(s.title)}</h2>${monograph(k)}
+ <div class="mono-sec"><h4>המוצרים בקטלוג</h4>${L.length?`<div class="vars">${L.map(p=>`<button class="var" data-open="${esc(p.id)}">${esc(p.name)}${p.scent?' · '+esc(p.scent):''}</button>`).join('')}</div>`:`<p class="mute">המוצר עדיין לא מופיע בקטלוג. אפשר לבקש אותו בוואטסאפ.</p>`}</div></div>`;show('modal')}
+function renderLib(){$('libGrid').innerHTML=Object.entries(I).map(([k,s])=>`<button class="sheet" data-sheet="${esc(k)}"><b>${esc(s.title)}</b><span>${esc(s.lead.slice(0,90))}…</span><em>${s.items.length} רכיבים מוסברים · ${prodsFor(k).length||'בקרוב'}${prodsFor(k).length?' מוצרים':''}</em></button>`).join('')}
+function renderGl(){const t=$('iq').value.trim();const L=INGS.filter(g=>!t||g.name.includes(t)||g.text.includes(t));
+ $('gl').innerHTML=L.map(g=>`<div class="ing"><b>${esc(g.name)}</b><p>${esc(g.text)}</p><small>מופיע ב: ${g.sheets.map(k=>`<button class="mono" style="font-size:13px;padding:2px 0" data-sheet="${esc(k)}">${esc(I[k].title)}</button>`).join(' · ')}</small></div>`).join('')||`<div class="empty">לא נמצא רכיב בשם הזה.</div>`}
+/* cart */
+const count=()=>cart.reduce((a,b)=>a+b.q,0);
+const total=()=>cart.reduce((a,b)=>a+b.q*byId(b.id).variants[b.v].price,0);
+function add(id,v,qn){const e=cart.find(c=>c.id===id&&c.v===v);e?e.q+=qn:cart.push({id,v,q:qn});save();renderCart();toast('נוסף לסל ✓')}
+let stage='cart';
+function renderCart(){$('cartCount').textContent=count();
+ if(!cart.length){stage='cart';$('dc').innerHTML=`<div class="empty"><b style="font-size:40px;color:var(--gold-ink)">❦</b><p>הסל מחכה לבחירה שלכם.</p><a class="btn sm" href="#catalog" data-closecart>לקטלוג</a></div>`;$('df').innerHTML='';return}
+ const lines=cart.map((c,i)=>{const p=byId(c.id),x=p.variants[c.v];return`<div class="li">${p.img?`<img src="${esc(p.img)}" alt="">`:'<span></span>'}<div><b>${esc(p.name)}</b><small>${esc([p.scent,x.label.split(' (')[0]].filter(Boolean).join(' · '))}</small><br><button class="rm" data-rm="${i}">הסרה</button></div><div style="text-align:end"><span class="qty"><button data-cq="${i}" data-d="1" aria-label="הוספה">+</button><span>${c.q}</span><button data-cq="${i}" data-d="-1" aria-label="הפחתה">−</button></span><div class="price" style="font-size:16px;margin-top:4px">${nis(x.price*c.q)}</div></div></div>`}).join('');
+ if(stage==='cart'){$('dc').innerHTML=lines;$('df').innerHTML=`<div class="sum t"><span>סכום המוצרים</span><span>${nis(total())}</span></div><button class="btn" data-stage="checkout">להמשך הזמנה</button>`}
+ else if(stage==='checkout'){$('dc').innerHTML=`<form class="co" id="co"><label>שם מלא<input name="name" required autocomplete="name"></label><label>טלפון<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+ <div class="ship"><label><input type="radio" name="ship" value="איסוף עצמי" checked> איסוף עצמי מהמעבדה</label><label><input type="radio" name="ship" value="משלוח עד הבית"> משלוח עד הבית (העלות תתואם)</label></div>
+ <label>כתובת למשלוח<input name="addr" autocomplete="street-address"></label><label>הערות<textarea name="notes" rows="2"></textarea></label>
+ <label>שליחה אל<select name="to">${C.map((c,i)=>`<option value="${i}">${esc(c.label)}</option>`).join('')}</select></label>
+ <div class="proto">בגרסה הסופית כאן יופיע תשלום מאובטח (אשראי / ביט). באב-טיפוס ההזמנה נשלחת כהודעת וואטסאפ מסודרת.</div></form>`;
+  $('df').innerHTML=`<div class="sum"><span>${count()} פריטים</span><span>${nis(total())}</span></div><button class="btn" type="submit" form="co">סיכום ושליחת ההזמנה</button><button class="rm" data-stage="cart">חזרה לסל</button>`}
+}
+function orderText(f){return['הזמנה חדשה מהאתר · Living Herbs Laboratory','',...cart.map(c=>{const p=byId(c.id),x=p.variants[c.v];return`• ${p.name}${p.scent?' ('+p.scent+')':''} · ${x.label.split(' (')[0]} × ${c.q} = ₪${x.price*c.q}`}),'',`סה״כ מוצרים: ₪${total()}`,`שם: ${f.get('name')}`,`טלפון: ${f.get('phone')}`,`אספקה: ${f.get('ship')}${f.get('addr')?' · '+f.get('addr'):''}`,f.get('notes')?`הערות: ${f.get('notes')}`:''].filter(x=>x!==null).join('\n')}
+document.addEventListener('submit',e=>{if(e.target.id!=='co')return;e.preventDefault();const f=new FormData(e.target);const txt=orderText(f);const c=C[+f.get('to')]||C[0];
+ stage='done';$('dc').innerHTML=`<h3>ההזמנה מוכנה לשליחה</h3><p class="mute">לחצו לשליחה בוואטסאפ. זמינות, משלוח ותשלום יתואמו איתכם.</p><pre style="white-space:pre-wrap;background:var(--tint);padding:12px;border-radius:10px;font:14px/1.6 Heebo,sans-serif">${esc(txt)}</pre>`;
+ $('df').innerHTML=`<a class="btn gold" href="https://wa.me/${esc(c.phone)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">שליחה בוואטסאפ אל ${esc(c.label.split(' · ')[0])}</a><button class="btn ghost" id="copyOrder" style="color:var(--ink)">העתקת סיכום ההזמנה</button><button class="rm" data-clear>ריקון הסל והתחלה מחדש</button>`;
+ $('copyOrder').onclick=()=>navigator.clipboard.writeText(txt).then(()=>toast('הועתק ✓'),()=>toast('לא ניתן להעתיק'))});
+function show(w){$('scrim').classList.add('on');$(w).classList.add('on');if(w==='modal')$('modal').scrollTop=0;document.body.style.overflow='hidden'}
+function hide(){['scrim','modal','drawer'].forEach(i=>$(i).classList.remove('on'));document.body.style.overflow=''}
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b){if(e.target.id==='scrim')hide();return}const d=b.dataset;
+ if(d.cat){cat=d.cat;renderGrid()}
+ else if(d.var){sel[d.var]=+d.i;renderGrid();if($('modal').classList.contains('on')){b.parentNode.querySelectorAll('.var').forEach(x=>x.setAttribute('aria-pressed',x===b));$('mPrice').textContent=nis(byId(d.var).variants[+d.i].price)}}
+ else if(d.add){const p=byId(d.add);add(p.id,sel[p.id]??(p.defaultVariant||0),d.modal!==undefined?mq:1);if(d.modal!==undefined)hide()}
+ else if(d.open){openProduct(d.open,d.tab)}
+ else if(d.sheet){openSheet(d.sheet)}
+ else if(d.mq){mq=Math.max(1,mq+ +d.mq);$('mQty').textContent=mq}
+ else if(d.close!==undefined)hide();
+ else if(d.cq){const c=cart[+d.cq];c.q+= +d.d;if(c.q<1)cart.splice(+d.cq,1);save();renderCart()}
+ else if(d.rm){cart.splice(+d.rm,1);save();renderCart()}
+ else if(d.stage){stage=d.stage;renderCart()}
+ else if(d.clear!==undefined){cart=[];save();stage='cart';renderCart()}
+ else if(d.closecart!==undefined)hide();
+ else if(b.id==='openCart'){if(stage==='done')stage='cart';renderCart();show('drawer')}
+ else if(b.id==='closeCart')hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+$('q').addEventListener('input',e=>{q=e.target.value;renderGrid()});
+$('sort').addEventListener('change',e=>{sort=e.target.value;renderGrid()});
+$('iq').addEventListener('input',renderGl);
+$('contacts').innerHTML=C.map(c=>`<a href="https://wa.me/${esc(c.phone)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join('<br>');
+renderGrid();renderLib();renderGl();renderCart();
+}
+</script>
+</body>
+</html>
