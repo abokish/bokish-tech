@@ -3,273 +3,330 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>בוקיש-טק</title>
-<meta name="description" content="בוקיש-טק – בית תוכנה משפחתי בערבה. אתרים, חנויות אונליין ומערכות ליישובים, לעסקים קטנים ולמחקר החקלאי.">
+<title>בוקיש-טק – אוטומציה, AI ויעילות לעסקים</title>
+<meta name="description" content="אני בונה לעסקים תוכנית אוטומציה, AI ויעילות – בעברית ובתקציב של עסק קטן. מתחילים בפגישת היכרות חינם: ניתוח העסק ותוכנית כתובה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
-<meta property="og:title" content="בוקיש-טק – בית תוכנה משפחתי בערבה">
-<meta property="og:description" content="אתרים, חנויות אונליין ומערכות ליישובים, לעסקים קטנים ולמחקר החקלאי.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<meta property="og:title" content="בוקיש-טק – אוטומציה, AI ויעילות לעסקים">
+<meta property="og:description" content="פגישת היכרות חינם: ניתוח העסק ובניית תוכנית אוטומציה, AI ויעילות.">
 <meta property="og:image" content="https://bokish-tech.abokish.workers.dev/assets/og.png">
 <meta property="og:locale" content="he_IL">
 <meta name="theme-color" content="#fdf7f1">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
-  /* Layout: ערוץ אחד צר וחם, כמו דף מכתב – לוגו ה-B מוביל, פסי "אדמה" בצבעי הלוגו מפרידים בין חלקים */
+  /* VOICE: אישי, חם ובטוח – בעל מקצוע מהערבה שמסדר לעסק את העבודה, לא סטארט-אפ מנוכר
+     IDEA: "זרימה" – עבודה ידנית מפוזרת נכנסת ל-B ויוצאת מסודרת ואוטומטית
+     PICTURE: תרשים זרימה חי: פתקים ידניים מימין, הלוגו במרכז, תהליכים אוטומטיים משמאל, נקודות נעות בקווים
+     COLOUR and TYPE: צבעי הלוגו (אפרסק, אוקר, זית, לב כתום) על חול; Rubik משתנה 400–900 לכותרות, Assistant לגוף
+     LAYOUT: ערוץ אחד רחב יותר מהיום; פתיח = כותרת + הצעה + כפתור, ואז התרשים; פס הזמנה דביק בטלפון */
   :root {
-    --bg: #fdf7f1;          /* חול בהיר עם נטייה לאפרסק */
-    --surface: #ffffff;
-    --ink: #4a2f1b;         /* החום של הכיתוב בלוגו */
-    --ink-soft: #7a5d47;
-    --peach: #f7b78c;       /* החלק העליון של ה-B */
-    --heart: #d9622e;       /* הלב */
-    --ochre: #c98a3a;       /* האדמה */
-    --olive: #5f6a3c;       /* העלה */
-    --line: #ecd9c6;
+    color-scheme: light dark;
+    --bg: light-dark(#fdf7f1, #201710);
+    --surface: light-dark(#ffffff, #2b2017);
+    --ink: light-dark(#4a2f1b, #f6e8da);
+    --ink-soft: light-dark(#7a5d47, #cdb6a1);
+    --peach: #f7b78c;
+    --heart: light-dark(#c9531f, #f08a55);
+    --ochre: light-dark(#b97a2c, #d9a052);
+    --olive: light-dark(#5f6a3c, #a9b77c);
+    --line: light-dark(#ecd9c6, #3d2f23);
+    --on-heart: light-dark(#ffffff, #201710);
     --f-display: 'Rubik', 'Assistant', system-ui, sans-serif;
     --f-body: 'Assistant', 'Rubik', system-ui, sans-serif;
-    --f-code: 'IBM Plex Mono', ui-monospace, monospace;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #201710; --surface: #2b2017; --ink: #f6e8da; --ink-soft: #cdb6a1;
-      --peach: #f7b78c; --heart: #f08a55; --ochre: #d9a052; --olive: #a9b77c; --line: #3d2f23;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #201710; --surface: #2b2017; --ink: #f6e8da; --ink-soft: #cdb6a1;
-    --peach: #f7b78c; --heart: #f08a55; --ochre: #d9a052; --olive: #a9b77c; --line: #3d2f23;
-    color-scheme: dark;
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg); color: var(--ink);
-    font-family: var(--f-body); font-size: 18px; line-height: 1.65;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  .wrap { max-width: 760px; margin-inline: auto; }
-  h1, h2, h3 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; margin: 0; }
-  h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; }
-  h3 { font-size: 1.15rem; font-weight: 700; }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.65 var(--f-body); overflow-x: clip;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+  .wrap { max-width: 1040px; margin-inline: auto; }
+  .narrow { max-width: 760px; }
+  h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); font-weight: 800; line-height: 1.15; }
+  h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
   p { margin: 0; }
   a { color: var(--heart); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; border-radius: 6px; }
-  section { padding-block: 3rem; display: grid; gap: 1.4rem; }
-  .lead { font-size: 1.2rem; color: var(--ink-soft); max-width: 60ch; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; border-radius: 8px; }
+  section { padding-block: 3.2rem; display: grid; gap: 1.4rem; }
 
-  /* פס "אדמה" – שלוש השכבות של ה-B */
-  .strata { height: 10px; border-radius: 999px; background: linear-gradient(to left, var(--peach) 0 34%, var(--ochre) 34% 72%, var(--olive) 72% 100%); opacity: .9; }
 
-  /* פתיח */
-  .hero { padding-block: 3.5rem 2.5rem; display: grid; gap: 1.6rem; }
-  .brand { display: flex; align-items: center; gap: 1.1rem; }
-  .brand img { width: 74px; height: auto; flex: none; }
-  .brand h1 { font-size: clamp(2.4rem, 1.8rem + 3vw, 3.6rem); font-weight: 800; letter-spacing: -.01em; }
-  .brand .en { display: block; font-family: var(--f-code); font-size: .85rem; color: var(--ochre); letter-spacing: .08em; margin-top: .2rem; }
-  .tagline { font-family: var(--f-display); font-weight: 500; font-size: 1.25rem; color: var(--olive); }
-  .thesis { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.6rem, 1.3rem + 1.6vw, 2.3rem); line-height: 1.3; max-width: 22ch; text-wrap: balance; }
-  .thesis em { font-style: normal; color: var(--heart); }
-  .bits { font-family: var(--f-code); color: var(--ochre); font-size: .9rem; direction: ltr; text-align: right; letter-spacing: .2em; }
+  /* ---- פתיח ---- */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; }
+  .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font: 800 1.3rem var(--f-display); }
+  .logo img { width: 30px; height: auto; }
+  .top .btn { font-size: .95rem; padding: .5rem 1.1rem; min-height: 44px; }
 
-  /* מה אנחנו בונים */
-  .services { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-  .service { background: var(--surface); padding: 1.3rem 1.4rem; display: grid; gap: .45rem; align-content: start; min-width: 0; }
-  .service p { color: var(--ink-soft); font-size: 1rem; }
-  .service .k { font-family: var(--f-code); font-size: .78rem; color: var(--olive); letter-spacing: .06em; direction: ltr; text-align: right; }
+  .hero { display: grid; gap: 1.5rem; padding-block: 2.2rem 1rem; justify-items: start; }
+  .kicker { font: 600 1.05rem var(--f-display); color: var(--olive); }
+  .hero h1 { font-size: clamp(2.3rem, 1.3rem + 4vw, 4rem); font-weight: 900; line-height: 1.04; letter-spacing: -.015em; max-width: 15ch; }
+  .hero h1 .w { display: inline-block; }
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: end; column-gap: 3rem; }
+    .hero .kicker { grid-column: 1 / -1; }
+    .hero h1 { grid-column: 1; grid-row: 2; }
+    .hero .sub { grid-column: 1; grid-row: 3; }
+    .hero .offer { grid-column: 2; grid-row: 2 / 4; align-self: end; grid-template-columns: minmax(0,1fr); }
+    .hero .offer .btn { justify-self: stretch; }
+  }
+  .hero .sub { font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); color: var(--ink-soft); max-width: 52ch; }
 
-  /* עבודה לדוגמה */
-  .case { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; display: grid; gap: 1rem; }
+  .offer { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .9rem 1.4rem; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem 1.2rem 1.1rem 1.4rem; box-shadow: 0 14px 40px -24px rgb(74 47 27 / .45); }
+  .offer .tag { grid-column: 1 / -1; font: 700 .9rem var(--f-display); color: var(--olive); display: flex; align-items: center; gap: .5rem; }
+  .offer .tag::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--olive); box-shadow: 0 0 0 4px color-mix(in srgb, var(--olive) 22%, transparent); }
+  .offer p { font-size: 1.02rem; }
+  .offer .fine { grid-column: 1 / -1; font-size: .9rem; color: var(--ink-soft); }
+
+  .btn { font: 700 1rem var(--f-display); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border-radius: 999px; padding: .8rem 1.5rem; min-height: 48px; border: 2px solid var(--heart); background: var(--heart); color: var(--on-heart);
+    cursor: pointer; transition: transform .2s, box-shadow .2s; white-space: nowrap; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px var(--heart); }
+  .btn .arr { transition: transform .25s; }
+  .btn:hover .arr { transform: translateX(-4px); }
+  .btn.ghost { background: transparent; color: var(--heart); }
+  .btn.big { font-size: 1.12rem; padding: 1rem 1.8rem; }
+
+  /* ---- תרשים הזרימה ---- */
+  .flow { position: relative; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 2rem clamp(2rem, 6vw, 5rem);
+    padding: 2rem clamp(1rem, 3vw, 2.2rem); margin-block: 1.4rem 0; border-radius: 28px;
+    background: radial-gradient(120% 90% at 50% 50%, color-mix(in srgb, var(--peach) 30%, var(--bg)), var(--bg) 70%); border: 1px solid var(--line); }
+  .flow svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .col { display: grid; gap: .7rem; position: relative; z-index: 1; }
+  .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+  .col h3 { font-size: .95rem; color: var(--ink-soft); font-weight: 600; margin-bottom: .1rem; }
+  .chip { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: .55rem .85rem; font-size: .98rem; line-height: 1.35; }
+  .in .chip { border-style: dashed; color: var(--ink-soft); }
+  .in .chip:nth-of-type(odd) { transform: rotate(-1.5deg); }
+  .in .chip:nth-of-type(even) { transform: rotate(1.2deg); }
+  .out .chip { border-color: color-mix(in srgb, var(--olive) 55%, var(--line)); font-weight: 600; display: flex; gap: .55rem; align-items: center; }
+  .out .chip::before { content: ""; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--olive)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat; }
+  .hub { position: relative; z-index: 1; display: grid; justify-items: center; gap: .5rem; }
+  .hub .disc { width: clamp(96px, 14vw, 132px); aspect-ratio: 1; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--line);
+    display: grid; place-items: center; box-shadow: 0 0 0 10px color-mix(in srgb, var(--peach) 25%, transparent), 0 20px 40px -20px rgb(74 47 27 / .5); }
+  .hub img { width: 48%; height: auto; }
+  .hub span { font: 700 .9rem var(--f-display); color: var(--ochre); text-align: center; }
+  .wires path { fill: none; stroke: color-mix(in srgb, var(--ochre) 55%, transparent); stroke-width: 2; stroke-dasharray: 5 7; }
+  .wires .o { stroke: color-mix(in srgb, var(--olive) 70%, transparent); stroke-dasharray: none; }
+  .wires circle { fill: var(--heart); }
+  .wires circle.g { fill: var(--olive); }
+  .note { font-size: .85rem; color: var(--ink-soft); text-align: center; margin-top: .6rem; }
+
+  .strata { height: 10px; border-radius: 999px; background: linear-gradient(to left, var(--peach) 0 34%, var(--ochre) 34% 72%, var(--olive) 72% 100%); }
+
+  /* ---- פגישת היכרות ---- */
+  .meet { background: var(--ink); color: var(--bg); border-radius: 28px; padding: clamp(1.6rem, 4vw, 3rem); display: grid; gap: 1.6rem; }
+  .meet h2 { color: var(--bg); max-width: 20ch; }
+  .meet .lead { color: color-mix(in srgb, var(--bg) 80%, transparent); max-width: 60ch; }
+  .meet ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    background: color-mix(in srgb, var(--bg) 18%, transparent); border-radius: 18px; overflow: hidden; counter-reset: m; }
+  .meet li { background: var(--ink); padding: 1.2rem 1.3rem; display: grid; gap: .35rem; align-content: start; counter-increment: m; }
+  .meet li::before { content: counter(m); font: 900 2.4rem/1 var(--f-display); color: var(--peach); }
+  .meet li h3 { color: var(--bg); }
+  .meet li p { color: color-mix(in srgb, var(--bg) 75%, transparent); font-size: 1rem; }
+  .meet .row { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; }
+  .meet .btn { background: var(--peach); border-color: var(--peach); color: #3a2414; }
+  .meet .row span { font-size: .95rem; color: color-mix(in srgb, var(--bg) 75%, transparent); }
+
+  /* ---- שאר הדף (כמו היום, מקוצר) ---- */
+  .services { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .service { background: var(--surface); padding: 1.3rem 1.4rem; display: grid; gap: .45rem; align-content: start; }
+  .service p, .case p, .steps p { color: var(--ink-soft); font-size: 1rem; }
+  .case { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; display: grid; gap: .8rem; }
   .case-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
-  .status { font-size: .85rem; font-weight: 700; color: var(--olive); border: 1.5px solid var(--olive); border-radius: 999px; padding: .05rem .7rem; }
+  .status { font-size: .85rem; font-weight: 700; color: var(--olive); border: 1.5px solid var(--olive); border-radius: 999px; padding: .05rem .7rem; white-space: nowrap; }
   .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
   .chips li { font-size: .95rem; background: color-mix(in srgb, var(--peach) 28%, var(--surface)); border-radius: 999px; padding: .2rem .8rem; }
-  .case-link { font-weight: 700; justify-self: start; }
-
-  /* איך עובדים – תהליך אמיתי, ולכן ממוספר */
+  .case > a { font-weight: 700; justify-self: start; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: s; }
   .steps li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem 1rem; counter-increment: s; }
-  .steps li::before { content: counter(s); grid-row: span 2; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; color: #fff; background: var(--ochre); }
-  .steps li:nth-child(1)::before { background: var(--heart); }
-  .steps li:nth-child(4)::before { background: var(--olive); }
-  .steps p { color: var(--ink-soft); font-size: 1rem; }
+  .steps li::before { content: counter(s); grid-row: span 2; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center;
+    font: 800 1rem var(--f-display); color: #fff; background: var(--ochre); }
+  .steps li:first-child::before { background: var(--heart); }
+  .contact { display: flex; flex-wrap: wrap; gap: .6rem; }
+  footer { padding-block: 2rem 6rem; color: var(--ink-soft); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
 
-  /* עקרונות */
-  .principles { display: grid; gap: 1rem 1.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-  .principles div { display: grid; gap: .3rem; min-width: 0; }
-  .principles p { color: var(--ink-soft); font-size: 1rem; }
+  /* פס הזמנה דביק בטלפון */
+  .dock { position: fixed; inset-inline: 12px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 5; display: none; }
+  .dock .btn { width: 100%; box-shadow: 0 12px 30px -10px rgb(0 0 0 / .45); }
 
-  /* צרו קשר */
-  .contact { background: var(--ink); color: var(--bg); border-radius: 20px; padding: 2rem 1.6rem; display: grid; gap: 1rem; }
-  .contact h2 { color: var(--bg); }
-  .contact p { color: color-mix(in srgb, var(--bg) 82%, transparent); }
+  @media (max-width: 720px) {
+    .flow { grid-template-columns: minmax(0,1fr); justify-items: stretch; gap: 2.4rem; }
+    .hub { order: 0; }
+    .offer { grid-template-columns: minmax(0,1fr); }
+    .offer .btn { width: 100%; }
+    .top .btn { display: none; }
+    .dock { display: block; transition: transform .3s, opacity .3s; }
+    .dock.hide { transform: translateY(140%); opacity: 0; }
+    body { font-size: 17px; }
+  }
 
-
-  .ways { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .9rem; }
-  .ways li { display: grid; gap: .25rem; }
-  .ways .label { font-size: .9rem; color: var(--peach); font-weight: 700; }
-  .ways .val { font-family: var(--f-display); font-weight: 700; font-size: 1.45rem; justify-self: start; user-select: all; }
-  .acts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .2rem; }
-  .btn { font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; text-decoration: none; border-radius: 999px; padding: .45rem 1.1rem; border: 2px solid var(--peach); background: var(--peach); color: #3a2414; }
-  .btn.ghost { background: transparent; color: var(--peach); }
-  .btn:focus-visible { outline-color: var(--peach); }
-  .case + .case { margin-top: .2rem; }
-  footer { padding-block: 2rem 3rem; color: var(--ink-soft); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
-
+  /* תנועה: כניסה של מילות הכותרת במשקל עולה, חשיפה בגלילה, קווים זורמים */
   @media (prefers-reduced-motion: no-preference) {
-    .hero > * { animation: rise .6s ease both; }
-    .hero > :nth-child(2) { animation-delay: .08s; }
-    .hero > :nth-child(3) { animation-delay: .16s; }
-    @keyframes rise { from { transform: translateY(8px); } to { transform: none; } }
+    .hero h1 .w { animation: word .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms); }
+    @keyframes word { from { opacity: 0; transform: translateY(.35em); font-weight: 400; } to { opacity: 1; transform: none; font-weight: 900; } }
+    .hero .sub, .offer { animation: rise .7s .45s both; }
+    .offer { animation-delay: .6s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    .wires path { animation: dash 1.2s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: 12; } }
+    .hub .disc { animation: breathe 3.2s ease-in-out infinite; }
+    @keyframes breathe { 50% { box-shadow: 0 0 0 18px color-mix(in srgb, var(--peach) 18%, transparent), 0 20px 40px -20px rgb(74 47 27 / .5); } }
+    .offer .tag::before { animation: ping 2s ease-out infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--olive) 45%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+    @supports (animation-timeline: view()) {
+      .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      .strata { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; transform-origin: right; }
+      @keyframes grow { from { transform: scaleX(.05); } }
+    }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="top" aria-label="ראשי">
+    <a class="logo" href="/"><img src="/assets/mark.png" alt="" width="30" height="40">בוקיש-טק</a>
+    <a class="btn book" href="https://wa.me/972523666260?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA%20%D7%97%D7%99%D7%A0%D7%9D%20%E2%80%93%20%D7%A0%D7%99%D7%AA%D7%95%D7%97%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%95%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94%2C%20AI%20%D7%95%D7%99%D7%A2%D7%99%D7%9C%D7%95%D7%AA." target="_blank" rel="noopener">קביעת פגישה חינם</a>
+  </nav>
+
   <header class="hero">
-    <div class="brand">
-      <img src="/assets/mark.png" alt="" width="74" height="99">
-      <div>
-        <h1>בוקיש-טק</h1>
-        <span class="en" lang="en">BOKISH-TECH</span>
-      </div>
-<script>
-  for (const b of document.querySelectorAll('[data-copy]')) {
-    b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'הועתק ✓'; }
-      catch { const r = document.createRange(); r.selectNodeContents(b.closest('li').querySelector('.val')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'מסומן – אפשר להעתיק'; }
-      setTimeout(() => { b.textContent = 'העתקה'; }, 2500);
-    });
-  }
-</script>
+    <p class="kicker">אוטומציה · בינה מלאכותית · יעילות לעסקים</p>
+    <h1><span class="w" style="--i:0">אני</span> <span class="w" style="--i:1">בונה</span> <span class="w" style="--i:2">לעסק</span> <span class="w" style="--i:3">שלכם</span> <span class="w" style="--i:4">תוכנית</span> <span class="w" style="--i:5">שעושה</span> <span class="w" style="--i:6">את</span> <span class="w" style="--i:7">העבודה</span> <span class="w" style="--i:8">הידנית</span> <span class="w" style="--i:9">במקומכם.</span></h1>
+    <p class="sub">אוטומציה, כלי AI ותהליכים יעילים – מותאמים לעסק שלכם, בעברית, ובתקציב של עסק קטן. מתחילים בפגישה אחת, בלי התחייבות.</p>
+    <div class="offer">
+      <span class="tag">פגישת היכרות חינם</span>
+      <p><b>ניתוח של העסק ותוכנית אוטומציה, AI ויעילות</b> – שתוכלו ליישם איתי או בלעדיי.</p>
+      <a class="btn big book" href="https://wa.me/972523666260?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA%20%D7%97%D7%99%D7%A0%D7%9D%20%E2%80%93%20%D7%A0%D7%99%D7%AA%D7%95%D7%97%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%95%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94%2C%20AI%20%D7%95%D7%99%D7%A2%D7%99%D7%9C%D7%95%D7%AA." target="_blank" rel="noopener">לקביעת פגישת היכרות חינם <span class="arr" aria-hidden="true">←</span></a>
+      <p class="fine">כשעה, בזום או אצלכם בערבה. בלי התחייבות ובלי מצגת מכירה.</p>
     </div>
-    <p class="tagline">בית תוכנה משפחתי בערבה</p>
-    <p class="thesis">תוכנה שנבנית כאן, בערבה, <em>לאנשים שאנחנו מכירים.</em></p>
-    <p class="lead">אנחנו בונים אתרים, חנויות ומערכות ליישובים, לעסקים קטנים ולמחקר החקלאי: בעברית, נגישים, וכאלה שאפשר להחזיק בלי עלות חודשית גבוהה.</p>
-    <div class="strata" role="presentation"></div>
   </header>
 
-  <main>
+  <div class="flow" id="flow" aria-label="איך זה עובד: משימות ידניות הופכות לתהליכים אוטומטיים">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="col in">
+      <h3>היום, ביד</h3><ul>
+      <li class="chip">הזמנות שמגיעות בווטסאפ</li>
+      <li class="chip">הקלדה חוזרת לאקסל</li>
+      <li class="chip">תיאום תורים בטלפון</li>
+      <li class="chip">עונים שוב על אותן שאלות</li>
+    </ul></div>
+    <div class="hub"><div class="disc"><img src="/assets/mark.png" alt="" width="62" height="83"></div><span>התוכנית שלכם</span></div>
+    <div class="col out">
+      <h3>אחרי, לבד</h3><ul>
+      <li class="chip">ההזמנה נכנסת למערכת</li>
+      <li class="chip">הנתונים מתעדכנים מעצמם</li>
+      <li class="chip">יומן שהלקוחות קובעים בו</li>
+      <li class="chip">עוזר AI עונה בעברית</li>
+    </ul></div>
+  </div>
+  <p class="note">דוגמאות למה שעולה בפגישה. מה שנכנס לתוכנית שלכם תלוי בעסק.</p>
+
+  <main class="narrow" style="margin-inline:auto">
+    <section aria-labelledby="meet-h" id="meet">
+      <div class="meet reveal">
+        <h2 id="meet-h">פגישת היכרות חינם: יוצאים ממנה עם תוכנית</h2>
+        <p class="lead">לא צריך לדעת מה זה אוטומציה או AI. צריך רק לספר איך העסק עובד היום, ואני אראה איפה הולך הזמן ומה אפשר לעשות עם זה.</p>
+        <ol>
+          <li><h3>ניתוח העסק</h3><p>עוברים יחד על יום עבודה: הזמנות, לקוחות, ניירת, מלאי, תיאומים.</p></li>
+          <li><h3>איפה הולך הזמן</h3><p>מסמנים את המשימות שחוזרות על עצמן, את הטעויות ואת מה שנופל בין הכיסאות.</p></li>
+          <li><h3>תוכנית כתובה</h3><p>מה לאטמט, איפה AI באמת עוזר ומה לא שווה את זה – לפי סדר עדיפויות ועלות.</p></li>
+        </ol>
+        <div class="row">
+          <a class="btn big book" href="https://wa.me/972523666260?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA%20%D7%97%D7%99%D7%A0%D7%9D%20%E2%80%93%20%D7%A0%D7%99%D7%AA%D7%95%D7%97%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%95%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94%2C%20AI%20%D7%95%D7%99%D7%A2%D7%99%D7%9C%D7%95%D7%AA." target="_blank" rel="noopener">בחירת מועד לפגישה <span class="arr" aria-hidden="true">←</span></a>
+          <span>התוכנית נשארת אצלכם, גם אם לא נמשיך יחד.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="strata" role="presentation"></div>
+
     <section aria-labelledby="what-h">
-      <h2 id="what-h">מה אנחנו בונים</h2>
-      <div class="services">
-        <article class="service">
-          <span class="k" lang="en">COMMUNITY</span>
-          <h3>אתרים ומערכות ליישובים</h3>
-          <p>ישיבות ופרוטוקולים, שעות פתיחה, הודעות לתושבים, שעון נוכחות, הזמנת מבנים ופניות – עם ממשק שהמזכירות מעדכנת בעצמה.</p>
-        </article>
-        <article class="service">
-          <span class="k" lang="en">E-COMMERCE</span>
-          <h3>חנויות אונליין</h3>
-          <p>חנות וורדפרס ו-WooCommerce שמחוברת לקופה, עם כלים לליקוט, משלוח וצילום מוצרים – כדי שהחנות תרוץ גם כשאין זמן.</p>
-        </article>
-        <article class="service">
-          <span class="k" lang="en">AGRI R&amp;D</span>
-          <h3>תוכנה לחקלאות ומחקר</h3>
-          <p>קליטת נתונים מהשטח ומהסככה: ברקוד, משקלים מחוברים, עבודה גם בלי קליטה, וסנכרון לשרת מרכזי לדוחות החוקרים.</p>
-        </article>
-        <article class="service">
-          <span class="k" lang="en">SMALL BUSINESS</span>
-          <h3>אתרים לעסקים קטנים</h3>
-          <p>צימרים, מסעדות וסדנאות: "פתוח עכשיו" לפי שעות קיץ וחורף, כולל חגים, ופרטים שקל לעדכן.</p>
-        </article>
+      <h2 id="what-h" class="reveal">מה אני בונה</h2>
+      <div class="services reveal">
+        <article class="service"><h3>אוטומציה של תהליכים</h3><p>חיבור בין הכלים שכבר יש לכם – ווטסאפ, מייל, אקסל, קופה, יומן – כך שמידע עובר לבד ולא מוקלד פעמיים.</p></article>
+        <article class="service"><h3>כלי AI לעסק</h3><p>עוזר שעונה ללקוחות בעברית, מיון ופענוח מסמכים, הסרת רקע מתמונות מוצר – רק איפה שזה באמת חוסך.</p></article>
+        <article class="service"><h3>חנויות ואתרים</h3><p>וורדפרס ו-WooCommerce מחוברים לקופה, אתרים ליישובים ולעסקים קטנים, עם "פתוח עכשיו" וחגים.</p></article>
+        <article class="service"><h3>מערכות לשטח ולמחקר</h3><p>ברקוד, משקלים מחוברים, עבודה בלי קליטה וסנכרון לשרת – כמו במו״פ החקלאי.</p></article>
       </div>
     </section>
 
     <section aria-labelledby="case-h">
-      <h2 id="case-h">עבודות</h2>
-      <article class="case">
-        <div class="case-head">
-          <h3>שושקה – חנות הטבע של צוקים</h3>
-          <span class="status">באוויר</span>
-        </div>
-        <p>החנות המשפחתית שלנו בצוקים, עם חנות אונליין מלאה. בנינו אותה בעצמנו, מהאתר ועד הכלים שמחזיקים אותה ביום-יום.</p>
-        <ul class="chips" aria-label="מה יש בחנות">
-          <li>וורדפרס ו-WooCommerce</li>
-          <li>עדכון מוצרים ומחירים מהקופה</li>
-          <li>ליקוט ומשלוח הזמנות</li>
-          <li>צילום מוצרים בטלפון והסרת רקע אוטומטית</li>
-          <li>מיון מוצרים לקטגוריות</li>
-          <li>מתכונים</li>
-        </ul>
-        <a class="case-link" href="https://shushka.co.il/" target="_blank" rel="noopener">shushka.co.il ←</a>
-      </article>
-      <article class="case">
-        <div class="case-head">
-          <h3>מיון יבולים במו״פ החקלאי</h3>
-          <span class="status">גרסה חדשה בפיתוח</span>
-        </div>
-        <p>מערכת לקליטת נתוני ניסויים בתחנות מו״פ חקלאי: עמדות מיון בסככה, וממשק וובי שבו החוקרים מגדירים ניסויים ומקבלים את התוצאות.</p>
-        <ul class="chips" aria-label="מה יש במערכת">
-          <li>סריקת ברקוד של חלקה</li>
-          <li>משקלים מחוברים למחשב</li>
-          <li>שמירה כפולה – אף דגימה לא הולכת לאיבוד</li>
-          <li>סנכרון אוטומטי לשרת</li>
-          <li>הזנה מהשדה בטלפון</li>
-          <li>תוצאות לניסוי לחוקרים</li>
-        </ul>
-      </article>
-      <article class="case">
-        <div class="case-head">
-          <h3>אתר יישוב צוקים</h3>
-          <span class="status">בהקמה</span>
-        </div>
-        <p>אתר ליישוב קהילתי-תיירותי בערבה התיכונה: חלון ראווה לתיירים ולמשפחות שרוצות לעבור, ובית דיגיטלי לתושבים ולמזכירות.</p>
-        <ul class="chips" aria-label="מה יש באתר">
-          <li>ישיבות ופרוטוקולים</li>
-          <li>שעות פתיחה ו"פתוח עכשיו"</li>
-          <li>כפתור 106 לדיווח תקלה</li>
-          <li>שעון נוכחות</li>
-          <li>הזמנת המועדון</li>
-          <li>פניות תושבים</li>
-          <li>הודעות במייל, בטלפון ובווטסאפ</li>
-          <li>ועדות ומתנדבים</li>
-        </ul>
-        <a class="case-link" href="https://zukim-site.royal-truth-5187.workers.dev/" target="_blank" rel="noopener">לאתר (גרסת הקמה) ←</a>
-      </article>
+      <h2 id="case-h" class="reveal">עבודות</h2>
+      <article class="case reveal"><div class="case-head"><h3>שושקה – חנות הטבע של צוקים</h3><span class="status">באוויר</span></div><p>החנות המשפחתית שלנו בצוקים, עם חנות אונליין מלאה – מהאתר ועד הכלים שמחזיקים אותה ביום-יום בלי עבודה ידנית.</p><ul class="chips" aria-label="מה יש בחנות"><li>וורדפרס ו-WooCommerce</li><li>עדכון מוצרים ומחירים מהקופה</li><li>ליקוט ומשלוח הזמנות</li><li>צילום מוצרים בטלפון והסרת רקע אוטומטית</li><li>מיון מוצרים לקטגוריות</li><li>מתכונים</li></ul><a href="https://shushka.co.il/" target="_blank" rel="noopener">shushka.co.il ←</a></article>
+      <article class="case reveal"><div class="case-head"><h3>מיון יבולים במו״פ החקלאי</h3><span class="status">גרסה חדשה בפיתוח</span></div><p>מערכת לקליטת נתוני ניסויים בתחנות מו״פ חקלאי: עמדות מיון בסככה, וממשק וובי שבו החוקרים מגדירים ניסויים ומקבלים תוצאות בלי להקליד.</p><ul class="chips" aria-label="מה יש במערכת"><li>סריקת ברקוד של חלקה</li><li>משקלים מחוברים למחשב</li><li>שמירה כפולה – אף דגימה לא הולכת לאיבוד</li><li>סנכרון אוטומטי לשרת</li><li>הזנה מהשדה בטלפון</li><li>תוצאות לניסוי לחוקרים</li></ul></article>
+      <article class="case reveal"><div class="case-head"><h3>אתר יישוב צוקים</h3><span class="status">בהקמה</span></div><p>אתר ליישוב קהילתי-תיירותי בערבה התיכונה: חלון ראווה לתיירים ולמשפחות שרוצות לעבור, ובית דיגיטלי לתושבים ולמזכירות.</p><ul class="chips" aria-label="מה יש באתר"><li>ישיבות ופרוטוקולים</li><li>שעות פתיחה ו"פתוח עכשיו"</li><li>כפתור 106 לדיווח תקלה</li><li>שעון נוכחות</li><li>הזמנת המועדון</li><li>פניות תושבים</li><li>הודעות במייל, בטלפון ובווטסאפ</li><li>ועדות ומתנדבים</li></ul><a href="https://zukim-site.royal-truth-5187.workers.dev/" target="_blank" rel="noopener">לאתר (גרסת הקמה) ←</a></article>
     </section>
 
     <section aria-labelledby="how-h">
-      <h2 id="how-h">איך אנחנו עובדים</h2>
-      <ol class="steps">
-        <li><h3>שיחה</h3><p>יושבים עם מי שישתמש במערכת בפועל ומבינים מה מעיק היום.</p></li>
-        <li><h3>גרסה לניסיון</h3><p>בונים מהר גרסה שאפשר ללחוץ עליה, עם נתונים לדוגמה – לפני שמשהו עולה לאוויר.</p></li>
-        <li><h3>עלייה לאוויר</h3><p>מחברים לדומיין, למייל ולשירותי הענן, ומדריכים את מי שיעדכן.</p></li>
-        <li><h3>ליווי</h3><p>נשארים זמינים לשינויים ולתוספות, כשהצרכים משתנים.</p></li>
+      <h2 id="how-h" class="reveal">איך זה עובד</h2>
+      <ol class="steps reveal">
+        <li><h3>פגישת היכרות חינם</h3><p>ניתוח העסק ותוכנית כתובה: מה לאטמט ובאיזה סדר.</p></li>
+        <li><h3>גרסה לניסיון</h3><p>בונים מהר את הצעד הראשון, ואתם רואים אותו עובד לפני שמשהו עולה לאוויר.</p></li>
+        <li><h3>הטמעה</h3><p>מחברים לכלים שלכם ומדריכים את מי שעובד איתם.</p></li>
+        <li><h3>ליווי</h3><p>ממשיכים לצעד הבא בתוכנית, כשזה מתאים לכם.</p></li>
       </ol>
     </section>
 
-    <section aria-labelledby="why-h">
-      <h2 id="why-h">מה חשוב לנו</h2>
-      <div class="principles">
-        <div><h3>עברית מהיסוד</h3><p>ימין לשמאל, לשון פנייה מכבדת, תאריכים עבריים וחגים – לא תרגום של תבנית באנגלית.</p></div>
-        <div><h3>נגישות</h3><p>בונים לפי תקן הנגישות הישראלי (ת״י 5568): קריא, נוח במקלדת ובקורא מסך.</p></div>
-        <div><h3>עלות תחזוקה נמוכה</h3><p>שירותי ענן שמתאימים לגודל של יישוב או עסק קטן, בלי מנוי חודשי יקר.</p></div>
-        <div><h3>הנתונים שלכם</h3><p>הקוד והנתונים נשארים בבעלותכם, ואפשר להעביר אותם הלאה בכל רגע.</p></div>
-      </div>
-    </section>
-
     <section aria-labelledby="contact-h">
+      <h2 id="contact-h" class="reveal">מדברים?</h2>
+      <p>ווטסאפ וטלפון: <b dir="ltr">052-3666260</b> · מייל: <b dir="ltr">abokish@gmail.com</b></p>
       <div class="contact">
-        <h2 id="contact-h">רוצים לדבר?</h2>
-        <p>יש לכם יישוב, ועד או עסק שצריך אתר או מערכת? נשמח לשמוע.</p>
-        <ul class="ways">
-          <li><span class="label">ווטסאפ וטלפון</span><span class="val" dir="ltr">052-3666260</span>
-            <span class="acts"><a class="btn" href="https://wa.me/972523666260" target="_blank" rel="noopener">שליחת הודעה בווטסאפ</a><a class="btn ghost" href="tel:+972523666260">חיוג</a><button class="btn ghost" type="button" data-copy="052-3666260">העתקה</button></span></li>
-          <li><span class="label">מייל</span><span class="val" dir="ltr">abokish@gmail.com</span>
-            <span class="acts"><a class="btn" href="mailto:abokish@gmail.com">שליחת מייל</a><button class="btn ghost" type="button" data-copy="abokish@gmail.com">העתקה</button></span></li>
-        </ul>
+        <a class="btn big book" href="https://wa.me/972523666260?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA%20%D7%97%D7%99%D7%A0%D7%9D%20%E2%80%93%20%D7%A0%D7%99%D7%AA%D7%95%D7%97%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%95%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94%2C%20AI%20%D7%95%D7%99%D7%A2%D7%99%D7%9C%D7%95%D7%AA." target="_blank" rel="noopener">לקביעת פגישת היכרות חינם <span class="arr" aria-hidden="true">←</span></a>
+        <a class="btn ghost" href="mailto:abokish@gmail.com">שליחת מייל</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>© 2026 בוקיש-טק</span>
-    <span>הערבה התיכונה</span>
-  </footer>
+  <footer><span>© 2026 בוקיש-טק</span><span>הערבה התיכונה</span></footer>
 </div>
+
+<div class="dock" id="dock"><a class="btn big book" href="https://wa.me/972523666260?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA%20%D7%97%D7%99%D7%A0%D7%9D%20%E2%80%93%20%D7%A0%D7%99%D7%AA%D7%95%D7%97%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%95%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94%2C%20AI%20%D7%95%D7%99%D7%A2%D7%99%D7%9C%D7%95%D7%AA." target="_blank" rel="noopener">פגישת היכרות חינם <span class="arr" aria-hidden="true">←</span></a></div>
+
+<script>
+{
+  // כשיהיה דף הזמנה (Google Calendar / Cal.com) – שמים כאן את הכתובת וכל הכפתורים יעברו אליו
+  const BOOK_URL = '';
+  if (BOOK_URL) for (const a of document.querySelectorAll('a.book')) a.href = BOOK_URL;
+
+  // קווי הזרימה: מחושבים מהמיקום האמיתי של הפתקים, כך שלא נשברים בשום רוחב
+  const flow = document.getElementById('flow'), svg = document.getElementById('wires');
+  const hub = flow.querySelector('.disc');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const draw = () => {
+    const F = flow.getBoundingClientRect(), H = hub.getBoundingClientRect();
+    const hx = H.left + H.width / 2 - F.left, hy = H.top + H.height / 2 - F.top;
+    const narrow = flow.clientWidth < 560;
+    let out = '', k = 0;
+    for (const side of ['in', 'out']) {
+      for (const c of flow.querySelectorAll('.' + side + ' .chip')) {
+        const R = c.getBoundingClientRect();
+        let x, y, d;
+        if (narrow) {
+          x = R.left + R.width / 2 - F.left; y = side === 'in' ? R.bottom - F.top : R.top - F.top;
+          d = side === 'in' ? `M${x},${y} C${x},${(y + hy) / 2} ${hx},${(y + hy) / 2} ${hx},${hy}` : `M${hx},${hy} C${hx},${(y + hy) / 2} ${x},${(y + hy) / 2} ${x},${y}`;
+        } else {
+          y = R.top + R.height / 2 - F.top; x = side === 'in' ? R.left - F.left : R.right - F.left;
+          d = side === 'in' ? `M${x},${y} C${(x + hx) / 2},${y} ${(x + hx) / 2},${hy} ${hx},${hy}` : `M${hx},${hy} C${(x + hx) / 2},${hy} ${(x + hx) / 2},${y} ${x},${y}`;
+        }
+        const id = 'p' + k++, cls = side === 'out' ? 'o' : '';
+        out += `<path id="${id}" class="${cls}" d="${d}"/>`;
+        if (!still.matches) out += `<circle r="4" class="${side === 'out' ? 'g' : ''}"><animateMotion dur="${2.6 + (k % 3) * .5}s" begin="-${(k * .37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`;
+      }
+    }
+    svg.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(flow);
+  document.fonts?.ready.then(draw);
+
+  // הכפתור הדביק בטלפון נעלם כשכפתור אחר כבר נראה במסך
+  const dock = document.getElementById('dock');
+  const seen = new Set();
+  const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); dock.classList.toggle('hide', seen.size > 0); });
+  for (const a of document.querySelectorAll('main a.book, .offer a.book')) io.observe(a);
+}
+</script>
 </body>
 </html>
