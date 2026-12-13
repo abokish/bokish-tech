@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid v
 .actions{padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ghost{background:transparent;color:var(--deep);border:2px solid var(--deep)}
 .msg{background:var(--card);border-radius:18px;padding:20px}
-.foot{font-size:14px;color:var(--soft);margin-top:26px;text-align:center}.by{margin-top:8px}.by a{color:var(--deep);font-weight:700}
+.foot{font-size:14px;color:var(--soft);margin-top:26px;text-align:center}.foot a{color:var(--deep)}.by{margin-top:8px}.by a{color:var(--deep);font-weight:700}
 @media(max-width:420px){.duty{grid-template-columns:minmax(0,1fr)}.day{grid-row:auto}}
 </style>
 </head>
@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid v
 <p class="status" id="st">טוען את הטבלה…</p>
 </form>
 <div id="out"></div>
-<p class="foot">הנתונים נלקחים מטבלת הקארמה יוגה של הכינוס. מצאתם טעות? פנו לדנית דורון.</p>
+<p class="foot">הנתונים נלקחים מטבלת הקארמה יוגה של הכינוס. מצאתם טעות? פנו לדנית דורון: <a href="mailto:karmayogahi@gmail.com">karmayogahi@gmail.com</a></p>
 <p class="foot by">נוצר על ידי <a href="/">בוקיש-טק</a></p>
 </main>
 <script>
@@ -116,7 +116,7 @@ function show(q){
   let hit=people.find(p=>exact(q,p));
   if(!hit){const t=people.filter(p=>tokMatch(q,p));if(t.length===1)hit=t[0];
     else{const c=close(q);
-      out.innerHTML=`<div class="msg">${c.length?`<b>לא מצאתי בדיוק את "${esc(q)}".</b> אולי התכוונת ל:<div class="sugg">${c.map(p=>`<button type="button" class="chip" data-n="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:`<b>לא מצאתי את "${esc(q)}" בטבלה.</b><br>נסו לכתוב את השם כמו שהוא מופיע ברשימת המשתתפים, או פנו לדנית דורון.`}</div>`;
+      out.innerHTML=`<div class="msg">${c.length?`<b>לא מצאתי בדיוק את "${esc(q)}".</b> אולי התכוונת ל:<div class="sugg">${c.map(p=>`<button type="button" class="chip" data-n="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:`<b>לא מצאתי את "${esc(q)}" בטבלה.</b><br>נסו לכתוב את השם כמו שהוא מופיע ברשימת המשתתפים, או פנו לדנית דורון: karmayogahi@gmail.com`}</div>`;
       return}}
   const nh=norm(hit);
   const mine=new Map();
