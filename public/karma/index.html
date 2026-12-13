@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid v
 .actions{padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ghost{background:transparent;color:var(--deep);border:2px solid var(--deep)}
 .msg{background:var(--card);border-radius:18px;padding:20px}
-.foot{font-size:14px;color:var(--soft);margin-top:26px;text-align:center}
+.foot{font-size:14px;color:var(--soft);margin-top:26px;text-align:center}.by{margin-top:8px}.by a{color:var(--deep);font-weight:700}
 @media(max-width:420px){.duty{grid-template-columns:minmax(0,1fr)}.day{grid-row:auto}}
 </style>
 </head>
@@ -58,7 +58,8 @@ button:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid v
 <p class="status" id="st">טוען את הטבלה…</p>
 </form>
 <div id="out"></div>
-<p class="foot">הנתונים נלקחים מטבלת הקארמה יוגה של הכינוס. מצאתם טעות? פנו למי שמרכז את התורנויות.</p>
+<p class="foot">הנתונים נלקחים מטבלת הקארמה יוגה של הכינוס. מצאתם טעות? פנו לדנית דורון.</p>
+<p class="foot by">נוצר על ידי <a href="/">בוקיש-טק</a></p>
 </main>
 <script>
 {
@@ -115,7 +116,7 @@ function show(q){
   let hit=people.find(p=>exact(q,p));
   if(!hit){const t=people.filter(p=>tokMatch(q,p));if(t.length===1)hit=t[0];
     else{const c=close(q);
-      out.innerHTML=`<div class="msg">${c.length?`<b>לא מצאתי בדיוק את "${esc(q)}".</b> אולי התכוונת ל:<div class="sugg">${c.map(p=>`<button type="button" class="chip" data-n="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:`<b>לא מצאתי את "${esc(q)}" בטבלה.</b><br>נסו לכתוב את השם כמו שהוא מופיע ברשימת המשתתפים, או פנו למי שמרכז את התורנויות.`}</div>`;
+      out.innerHTML=`<div class="msg">${c.length?`<b>לא מצאתי בדיוק את "${esc(q)}".</b> אולי התכוונת ל:<div class="sugg">${c.map(p=>`<button type="button" class="chip" data-n="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:`<b>לא מצאתי את "${esc(q)}" בטבלה.</b><br>נסו לכתוב את השם כמו שהוא מופיע ברשימת המשתתפים, או פנו לדנית דורון.`}</div>`;
       return}}
   const nh=norm(hit);
   const mine=new Map();
@@ -125,7 +126,7 @@ function show(q){
   const items=list.map(d=>{
     const team=[...new Set(duties.filter(x=>x.key===d.key&&norm(x.name)!==nh).map(x=>x.name))];
     return `<div class="duty"><div class="day">יום ${esc(d.day)}</div><div class="what">${esc(d.shift)}</div><div class="time">${esc(d.time)}</div>${d.note?`<div class="note">${esc(d.note)}</div>`:''}${team.length?`<div class="team">איתך: ${team.map(esc).join(', ')}</div>`:''}</div>`}).join('')
-   + orph.map(o=>`<div class="duty"><div class="day">?</div><div class="what">השם מופיע בטבלה${o.section?` באזור ${esc(o.section)}`:''}, בלי יום ושעה</div><div class="team">כדאי לבדוק עם מי שמרכז את התורנויות.</div></div>`).join('');
+   + orph.map(o=>`<div class="duty"><div class="day">?</div><div class="what">השם מופיע בטבלה${o.section?` באזור ${esc(o.section)}`:''}, בלי יום ושעה</div><div class="team">כדאי לבדוק עם דנית דורון.</div></div>`).join('');
   const n=list.length;
   out.innerHTML=`<article class="card"><h2>${esc(hit)}<small>${n?(n===1?'תורנות אחת':n+' תורנויות')+' בכינוס':(orph.length?'התורנות עוד לא מפורטת בטבלה':'אין תורנויות בטבלה כרגע')}</small></h2>${items||'<div class="duty"><div class="what">לא נמצאו תורנויות על השם הזה.</div></div>'}<div class="actions"><button type="button" id="cp">העתקה לוואטסאפ</button><button type="button" class="ghost" id="again">חיפוש שם אחר</button></div></article>`;
   const text='הקארמה יוגה של '+hit+' בכינוס השלום:\n'+list.map(d=>`• יום ${d.day}, ${d.time}: ${d.shift}${d.note?' ('+d.note+')':''}`).join('\n');
