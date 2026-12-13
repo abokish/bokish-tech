@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקארמה יוגה שלי בכינוס השלום</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1d1412);--card:light-dark(#ffffff,#2a1d1a);--ink:light-dark(#2a1714,#f6ece4);--soft:light-dark(#6e5a53,#c8b6ad);--line:light-dark(#ead9c6,#4a3530);--deep:light-dark(#7a1f2b,#e8a0a8);--band:light-dark(#7a1f2b,#3a1a1e);--onband:#fff6ea;--acc:#f2a33a;--accsoft:light-dark(#fdecd2,#4a3320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--onband);padding:36px 18px 70px}
+header div,main{max-width:640px;margin:0 auto}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.08;margin:0 0 8px;font-weight:800}
+header p{margin:0;opacity:.9;font-size:17px}
+main{padding:0 16px 48px;margin-top:-48px}
+.search{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 8px 28px rgba(60,20,10,.14);border-top:6px solid var(--acc)}
+label{font-weight:700;display:block;margin-bottom:8px}
+.row{display:flex;gap:8px}
+input{flex:1;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);min-height:50px}
+input:focus{outline:none;border-color:var(--acc)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 20px;min-height:50px;background:var(--deep);color:var(--card);cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--accsoft);color:var(--ink);border:0;border-radius:999px;padding:0 16px;min-height:44px;font-weight:500}
+.status{font-size:14px;color:var(--soft);margin:10px 2px 0}
+#out{margin-top:22px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(60,20,10,.10)}
+.card h2{margin:0;background:var(--acc);color:#2a1714;padding:16px 20px;font-size:24px;line-height:1.2}
+.card h2 small{display:block;font-size:15px;font-weight:500}
+.duty{padding:16px 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px}
+.duty:first-of-type{border-top:0}
+.day{font-weight:800;color:var(--deep);font-size:19px;grid-row:span 3}
+.what{font-weight:700;font-size:19px}
+.time{font-size:18px}
+.note{background:var(--accsoft);border-radius:8px;padding:4px 10px;font-size:15px;justify-self:start}
+.team{font-size:15px;color:var(--soft)}
+.actions{padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ghost{background:transparent;color:var(--deep);border:2px solid var(--deep)}
+.msg{background:var(--card);border-radius:18px;padding:20px}
+.foot{font-size:14px;color:var(--soft);margin-top:26px;text-align:center}
+@media(max-width:420px){.duty{grid-template-columns:minmax(0,1fr)}.day{grid-row:auto}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>הקארמה יוגה שלי</h1>
+<p>כינוס השלום. הקלידו את השם המלא וקבלו את כל התורנויות שלכם בכרטיס אחד.</p>
+</div></header>
+<main>
+<form class="search" id="f" autocomplete="off">
+<label for="q">שם מלא</label>
+<div class="row"><input id="q" type="search" placeholder="שם פרטי ושם משפחה" enterkeyhint="search"><button type="submit">חיפוש</button></div>
+<div class="sugg" id="sugg"></div>
+<p class="status" id="st">טוען את הטבלה…</p>
+</form>
+<div id="out"></div>
+<p class="foot">הנתונים נלקחים מטבלת הקארמה יוגה של הכינוס. מצאתם טעות? פנו למי שמרכז את התורנויות.</p>
+</main>
+<script>
+{
+const SHEET='1Fgq92iIG3Y5LPyX-6viO78sqDZo2yES1g8K-Pm_b240', GID='510648503';
+const SNAP=[["","הסעדה","","","",""],["","פינת קפה","","","",""],["ראשון","פינת קפה אולם","14:00-21:00","3","לובסנג צנדן",""],["ראשון","פינת קפה אולם","14:00-21:00","3","מרינה סליצקי",""],["ראשון","פינת קפה אולם","14:00-21:00","3","סוזן פישר",""],["שני","פינת קפה אולם","9:00-15:30","3","נעמי טוביה",""],["שני","פינת קפה אולם","9:00-15:30","3","לריסה דוברובינסקי",""],["שני","פינת קפה אולם","9:00-15:30","3","רותי ונגריק",""],["שני","פינת קפה טמפל","15:30-סוף הערב","2","מימי וילונסקי",""],["שני","פינת קפה טמפל","15:30-סוף הערב","2","לובסנג צנדן",""],["","","","","טלי החיתי",""],["שלישי","פינת קפה אולם","9:00-13:00","3","תמר לנדמן",""],["שלישי","פינת קפה אולם","9:00-13:00","3","ענת בן חיים",""],["","הסעדה","","","",""],["ראשון","בישול ארוחת ערב","13:30-16:30","5","הילה בוקיש",""],["ראשון","בישול ארוחת ערב","13:30-16:30","5","כץ נטלי",""],["ראשון","בישול ארוחת ערב","13:30-16:30","5","לובסנג סונאם",""],["ראשון","בישול ארוחת ערב","13:30-16:30","5","דנית דורון",""],["ראשון","בישול ארוחת ערב","13:30-16:30","5","רן גולדן",""],["ראשון","בישול ארוחת ערב","13:30-16:30","5","כץ נטלי","אחראית מטבח"],["ראשון","הגשה ופינוי ארוחת ערב","17:00-19:30","4","kavalya kaur",""],["ראשון","הגשה ופינוי ארוחת ערב","17:00-19:30","4","נורית סלע",""],["ראשון","הגשה ופינוי ארוחת ערב","17:00-19:30","4","דניאל היימן",""],["ראשון","הגשה ופינוי ארוחת ערב","17:00-19:30","4","מיכל גילה",""],["ראשון","שטיפת כלים ארוחת ערב","21:00-סיום","3","איריס שילוני",""],["ראשון","שטיפת כלים ארוחת ערב","21:00-סיום","3","נילי גפנן",""],["ראשון","שטיפת כלים ארוחת ערב","21:00-סיום","3","natasha mitko",""],["שני","בישול ארוחת צהריים","10:00-13:00","5","רינה הנגבי","אחראית מטבח"],["שני","בישול ארוחת צהריים","10:00-13:00","5","כץ נטלי",""],["שני","בישול ארוחת צהריים","10:00-13:00","5","רינה הנגבי",""],["שני","בישול ארוחת צהריים","10:00-13:00","5","לובסנג סונאם",""],["שני","בישול ארוחת צהריים","10:00-13:00","5","רותי וינוגרד",""],["שני","בישול ארוחת צהריים","10:00-13:00","5","Iryna Lobova",""],["שני","הגשה ופינוי ארוחת צהריים","12:30-15:00","4","נדב חבצלת",""],["שני","הגשה ופינוי ארוחת צהריים","12:30-15:00","4","איריס שילוני",""],["שני","הגשה ופינוי ארוחת צהריים","12:30-15:00","4","לובסנג צ׳וקי",""],["שני","הגשה ופינוי ארוחת צהריים","12:30-15:00","4","דנית דורון",""],["שני","בישול ארוחת ערב","15:00-17:30","4","רינה הנגבי",""],["שני","בישול ארוחת ערב","15:00-17:30","4","גל המאירי",""],["שני","בישול ארוחת ערב","15:00-17:30","4","ליאון בוגנים",""],["שני","בישול ארוחת ערב","15:00-17:30","4","קרן טל",""],["שני","הגשה ופינוי ארוחת ערב","17:30-סיום ופינוי","3","Alla Kargalik",""],["שני","הגשה ופינוי ארוחת ערב","17:30-סיום ופינוי","3","Alla Rubinshtein",""],["שני","הגשה ופינוי ארוחת ערב","17:30-סיום ופינוי","3","Marina Statkevich",""],["שלישי","הכנת כריכים","11:00-13:30","4","רן גולדן",""],["שלישי","הכנת כריכים","11:00-13:30","4","עדי מנו",""],["שלישי","הכנת כריכים","11:00-13:30","4","רותי וינוגרד",""],["שלישי","הכנת כריכים","11:00-13:30","4","ליאון בוגנים",""],["","אולם","","","",""],["ראשון","הכנת אולם לפעילות","14:30-15:30 ולפני ההופעה","5","יעל דביר",""],["ראשון","הכנת אולם לפעילות","14:30-15:30 ולפני ההופעה","5","לובסנג קדרין",""],["ראשון","הכנת אולם לפעילות","14:30-15:30 ולפני ההופעה","5","ארנון צור",""],["ראשון","הכנת אולם לפעילות","14:30-15:30 ולפני ההופעה","5","Alla Rubinshtein",""],["ראשון","הכנת אולם לפעילות","14:30-15:30 ולפני ההופעה","5","Marina Statkevich",""],["ראשון","סידור וניקיון אולם בסוף יום","סוף פעילות","3","חיים עמרם",""],["ראשון","סידור וניקיון אולם בסוף יום","סוף פעילות","3","אופיר לייבלר",""],["ראשון","סידור וניקיון אולם בסוף יום","סוף פעילות","3","צביקה בן חיים",""],["שני","הכנת אולם לפעילות","9:30-10:30","3","ארנון צור",""],["שני","הכנת אולם לפעילות","9:30-10:30","3","לובסנג צ׳וקי",""],["שני","הכנת אולם לפעילות","9:30-10:30","3","דניאל היימן",""],["שני","סידור הישיבה בטמפל","15:00-19:00","6","יואב בנימין",""],["שני","סידור הישיבה בטמפל","15:00-19:00","6","מיכל גילה",""],["שני","סידור הישיבה בטמפל","15:00-19:00","6","נעה אטקין",""],["שני","סידור הישיבה בטמפל","15:00-19:00","6","שלומי טל",""],["שני","סידור הישיבה בטמפל","15:00-19:00","6","מרים עמיאל",""],["שני","סידור הישיבה בטמפל","15:00-19:00","6","אנטון קולפנוב",""],["שני","סידור וניקיון אולם בסוף יום","סוף פעילות","3","Alla Kargalik",""],["שני","סידור וניקיון אולם בסוף יום","סוף פעילות","3","Iryna Lobova",""],["שני","סידור וניקיון אולם בסוף יום","סוף פעילות","3","natasha mitko",""],["שלישי","הכנת אולם לפעילות","9:00-10:00","3","צביקה בן חיים",""],["שלישי","הכנת אולם לפעילות","9:00-10:00","3","גל המאירי",""],["שלישי","הכנת אולם לפעילות","9:00-10:00","3","נילי גפנן",""],["שלישי","פירוק אולם","סוף פעילות","","",""]];
+const SNAP_AT='12 בדצמבר, בערב';
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
+const FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+const norm=s=>clean(s).toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/[׳'"`״.\-_,()]/g,'').replace(/\s+/g,' ').trim();
+let duties=[], people=[], orphans=[];
+
+function parse(rows){
+  duties=[];orphans=[];let section='';
+  for(const r0 of rows){
+    const r=[0,1,2,3,4,5].map(i=>clean(r0[i]));
+    const [day,shift,time,count,name,note]=r;
+    if(!name){
+      if(!time && !DAYS.includes(day)){const t=day||shift; if(t && t.length<30 && !/^(יום|משמרת|הערות|מס)/.test(t)) section=t}
+      continue;
+    }
+    if(!day && !shift){orphans.push({name,section});continue}
+    duties.push({day,shift,time,count,name,note,section,key:day+'|'+shift+'|'+time});
+  }
+  const set=new Map();
+  for(const d of duties.concat(orphans)) if(!set.has(norm(d.name))) set.set(norm(d.name),d.name);
+  people=[...set.values()];
+}
+
+function startMin(t){const m=/(\d{1,2}):(\d{2})/.exec(t);return m? +m[1]*60+ +m[2] : 24*60}
+
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+
+function tokMatch(q,name){const qt=norm(q).split(' ').filter(Boolean),nt=norm(name).split(' ');return qt.length>0&&qt.every(t=>nt.some(w=>w.startsWith(t)))}
+function exact(q,name){const a=norm(q).split(' ').sort().join(' '),b=norm(name).split(' ').sort().join(' ');return a===b}
+function close(q){
+  const nq=norm(q);if(nq.length<2)return[];
+  const sq=nq.split(' ').sort().join(' ');
+  return people.map(p=>{const np=norm(p),sp=np.split(' ').sort().join(' ');let d=Math.min(lev(nq,np),lev(sq,sp));if(tokMatch(q,p))d=-1;return{p,d}})
+    .filter(x=>x.d<=Math.max(2,Math.floor(nq.length/4))).sort((a,b)=>a.d-b.d).slice(0,5).map(x=>x.p);
+}
+
+function suggest(){
+  const q=$('q').value;const list=norm(q).length>=2?close(q):[];
+  $('sugg').innerHTML=list.filter(p=>!exact(q,p)).map(p=>`<button type="button" class="chip" data-n="${esc(p)}">${esc(p)}</button>`).join('');
+}
+
+function show(q){
+  q=clean(q);const out=$('out');
+  if(!q){out.innerHTML='';return}
+  if(!done){out.innerHTML='<div class="msg">רגע, הטבלה עוד נטענת…</div>';setTimeout(()=>show(q),600);return}
+  let hit=people.find(p=>exact(q,p));
+  if(!hit){const t=people.filter(p=>tokMatch(q,p));if(t.length===1)hit=t[0];
+    else{const c=close(q);
+      out.innerHTML=`<div class="msg">${c.length?`<b>לא מצאתי בדיוק את "${esc(q)}".</b> אולי התכוונת ל:<div class="sugg">${c.map(p=>`<button type="button" class="chip" data-n="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:`<b>לא מצאתי את "${esc(q)}" בטבלה.</b><br>נסו לכתוב את השם כמו שהוא מופיע ברשימת המשתתפים, או פנו למי שמרכז את התורנויות.`}</div>`;
+      return}}
+  const nh=norm(hit);
+  const mine=new Map();
+  for(const d of duties) if(norm(d.name)===nh){const m=mine.get(d.key);if(m){if(d.note&&!m.note.includes(d.note))m.note=m.note?m.note+', '+d.note:d.note}else mine.set(d.key,{...d})}
+  const list=[...mine.values()].sort((a,b)=>DAYS.indexOf(a.day)-DAYS.indexOf(b.day)||startMin(a.time)-startMin(b.time));
+  const orph=orphans.filter(o=>norm(o.name)===nh);
+  const items=list.map(d=>{
+    const team=[...new Set(duties.filter(x=>x.key===d.key&&norm(x.name)!==nh).map(x=>x.name))];
+    return `<div class="duty"><div class="day">יום ${esc(d.day)}</div><div class="what">${esc(d.shift)}</div><div class="time">${esc(d.time)}</div>${d.note?`<div class="note">${esc(d.note)}</div>`:''}${team.length?`<div class="team">איתך: ${team.map(esc).join(', ')}</div>`:''}</div>`}).join('')
+   + orph.map(o=>`<div class="duty"><div class="day">?</div><div class="what">השם מופיע בטבלה${o.section?` באזור ${esc(o.section)}`:''}, בלי יום ושעה</div><div class="team">כדאי לבדוק עם מי שמרכז את התורנויות.</div></div>`).join('');
+  const n=list.length;
+  out.innerHTML=`<article class="card"><h2>${esc(hit)}<small>${n?(n===1?'תורנות אחת':n+' תורנויות')+' בכינוס':(orph.length?'התורנות עוד לא מפורטת בטבלה':'אין תורנויות בטבלה כרגע')}</small></h2>${items||'<div class="duty"><div class="what">לא נמצאו תורנויות על השם הזה.</div></div>'}<div class="actions"><button type="button" id="cp">העתקה לוואטסאפ</button><button type="button" class="ghost" id="again">חיפוש שם אחר</button></div></article>`;
+  const text='הקארמה יוגה של '+hit+' בכינוס השלום:\n'+list.map(d=>`• יום ${d.day}, ${d.time}: ${d.shift}${d.note?' ('+d.note+')':''}`).join('\n');
+  $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='הועתק'}catch(_){e.target.textContent='לא הצלחתי להעתיק'}};
+  $('again').onclick=()=>{$('q').value='';out.innerHTML='';$('sugg').innerHTML='';$('q').focus()};
+  try{localStorage.setItem('ky-name',hit)}catch(_){}
+}
+
+function ready(src){
+  $('st').textContent=src==='live'?'הטבלה עדכנית, נקראה עכשיו.':'מציג את הטבלה כפי שהייתה ב-'+SNAP_AT+'.';
+  let last='';try{last=localStorage.getItem('ky-name')||''}catch(_){}
+  if(last&&!$('q').value){$('q').value=last;show(last)}
+}
+
+function fromGviz(resp){
+  const rows=(resp.table.rows||[]).map(r=>(r.c||[]).slice(0,6).map(c=>c?(c.f??c.v??''):''));
+  return rows;
+}
+
+let done=false;
+const fallback=()=>{if(done)return;done=true;parse(SNAP);ready('snap')};
+window.__kyLive=resp=>{if(done)return;try{const rows=fromGviz(resp);parse(rows);if(!duties.length)throw 0;done=true;ready('live')}catch(_){fallback()}};
+try{
+  const s=document.createElement('script');
+  s.src=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json;responseHandler:__kyLive&gid=${GID}&headers=0&t=${Date.now()}`;
+  s.onerror=fallback;document.head.appendChild(s);
+}catch(_){fallback()}
+setTimeout(fallback,5000);
+
+$('f').addEventListener('submit',e=>{e.preventDefault();$('sugg').innerHTML='';show($('q').value)});
+$('q').addEventListener('input',suggest);
+document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){$('q').value=b.dataset.n;$('sugg').innerHTML='';show(b.dataset.n)}});
+}
+</script>
+</body>
+</html>
