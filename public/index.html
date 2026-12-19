@@ -56,6 +56,13 @@
   .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; }
   .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); font: 800 1.3rem var(--f-display); }
   .logo img { width: 30px; height: auto; }
+  .navlink { margin-inline-start: auto; font: 700 1rem var(--f-display); color: var(--ink); text-decoration: none; padding: .5rem .8rem; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; }
+  .navlink:hover { background: color-mix(in srgb, var(--peach) 30%, transparent); }
+  .shot { margin: 0; aspect-ratio: 16 / 9; border-radius: 12px; border: 2px dashed var(--line); display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--ink-soft); font-size: .95rem; background: color-mix(in srgb, var(--peach) 10%, var(--surface)); }
+  .case.product { border-color: color-mix(in srgb, var(--olive) 45%, var(--line)); }
+  .case .tbd { font-weight: 700; color: var(--ink-soft); }
+  .owndata { font-size: 1rem; color: var(--ink-soft); border-inline-start: 3px solid var(--ochre); padding-inline-start: .9rem; }
+  .owndata b { color: var(--ink); }
   .top .btn { font-size: .95rem; padding: .5rem 1.1rem; min-height: 44px; }
 
   .hero { display: grid; gap: 1.5rem; padding-block: 2.2rem 1rem; justify-items: start; }
@@ -198,6 +205,7 @@
 <div class="wrap">
   <nav class="top" aria-label="ראשי">
     <a class="logo" href="/"><img src="/assets/mark.png" alt="" width="30" height="40">בוקיש-טק</a>
+    <a class="navlink" href="#mopdata" lang="en">Mopdata</a>
     <a class="btn book" href="https://wa.me/972523666260?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA%20%D7%97%D7%99%D7%A0%D7%9D%20%E2%80%93%20%D7%A0%D7%99%D7%AA%D7%95%D7%97%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%95%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94%2C%20AI%20%D7%95%D7%99%D7%A2%D7%99%D7%9C%D7%95%D7%AA." target="_blank" rel="noopener">קביעת פגישה חינם</a>
   </nav>
 
@@ -274,12 +282,13 @@
         <article class="service"><h3>חנויות ואתרים</h3><p>וורדפרס ו-WooCommerce מחוברים לקופה, אתרים ליישובים ולעסקים קטנים, עם "פתוח עכשיו" וחגים.</p></article>
         <article class="service"><h3>מערכות לשטח ולמחקר</h3><p>ברקוד, משקלים מחוברים, עבודה בלי קליטה וסנכרון לשרת – כמו במו״פ החקלאי.</p></article>
       </div>
+      <p class="owndata reveal"><b>הנתונים שלכם:</b> הקוד והנתונים נשארים בבעלותכם, ואפשר להעביר אותם הלאה בכל רגע.</p>
     </section>
 
     <section aria-labelledby="case-h">
       <h2 id="case-h" class="reveal">עבודות</h2>
+      <article class="case product reveal" id="mopdata"><div class="case-head"><h3><span lang="en">Mopdata</span> – נתוני ניסויי שדה למו״פ החקלאי</h3><span class="status">מוצר של בוקיש-טק</span></div><figure class="shot">כאן ייכנס צילום מסך של Mopdata, עם נתוני דוגמה בלבד</figure><p>פלטפורמה לקליטת נתוני ניסויים בתחנות מו״פ ובחברות זרעים: עמדות שקילה ומיון בסככה, וממשק וובי שבו החוקרים מגדירים ניסויים ומקבלים תוצאות בלי להקליד.</p><ul class="chips" aria-label="מה יש ב-Mopdata"><li>סריקת ברקוד של חלקה</li><li>עמדות שקילה עם משקלים מחוברים</li><li>שמירה כפולה – אף דגימה לא הולכת לאיבוד</li><li>סנכרון אוטומטי לשרת</li><li>הזנה מהשדה בטלפון</li><li>תוצאות לניסוי לחוקרים</li></ul><span class="tbd">קישור לדמו יתווסף ←</span></article>
       <article class="case reveal"><div class="case-head"><h3>שושקה – חנות הטבע של צוקים</h3><span class="status">באוויר</span></div><p>החנות המשפחתית שלנו בצוקים, עם חנות אונליין מלאה – מהאתר ועד הכלים שמחזיקים אותה ביום-יום בלי עבודה ידנית.</p><ul class="chips" aria-label="מה יש בחנות"><li>וורדפרס ו-WooCommerce</li><li>עדכון מוצרים ומחירים מהקופה</li><li>ליקוט ומשלוח הזמנות</li><li>צילום מוצרים בטלפון והסרת רקע אוטומטית</li><li>מיון מוצרים לקטגוריות</li><li>מתכונים</li></ul><a href="https://shushka.co.il/" target="_blank" rel="noopener">shushka.co.il ←</a></article>
-      <article class="case reveal"><div class="case-head"><h3>מיון יבולים במו״פ החקלאי</h3><span class="status">גרסה חדשה בפיתוח</span></div><p>מערכת לקליטת נתוני ניסויים בתחנות מו״פ חקלאי: עמדות מיון בסככה, וממשק וובי שבו החוקרים מגדירים ניסויים ומקבלים תוצאות בלי להקליד.</p><ul class="chips" aria-label="מה יש במערכת"><li>סריקת ברקוד של חלקה</li><li>משקלים מחוברים למחשב</li><li>שמירה כפולה – אף דגימה לא הולכת לאיבוד</li><li>סנכרון אוטומטי לשרת</li><li>הזנה מהשדה בטלפון</li><li>תוצאות לניסוי לחוקרים</li></ul></article>
       <article class="case reveal"><div class="case-head"><h3>אתר יישוב צוקים</h3><span class="status">בהקמה</span></div><p>אתר ליישוב קהילתי-תיירותי בערבה התיכונה: חלון ראווה לתיירים ולמשפחות שרוצות לעבור, ובית דיגיטלי לתושבים ולמזכירות.</p><ul class="chips" aria-label="מה יש באתר"><li>ישיבות ופרוטוקולים</li><li>שעות פתיחה ו"פתוח עכשיו"</li><li>כפתור 106 לדיווח תקלה</li><li>שעון נוכחות</li><li>הזמנת המועדון</li><li>פניות תושבים</li><li>הודעות במייל, בטלפון ובווטסאפ</li><li>ועדות ומתנדבים</li></ul><a href="https://zukim-site.royal-truth-5187.workers.dev/" target="_blank" rel="noopener">לאתר (גרסת הקמה) ←</a></article>
     </section>
 
